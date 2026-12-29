@@ -1,0 +1,4 @@
+# Install the three local packages in editable mode, in dependency order.
+-e ./libs/robot_hat
+-e ./libs/vilib
+-e ./libs/unoq_car
