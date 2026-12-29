@@ -1,6 +1,6 @@
 # Qcar 语音动作接入指南（中文）
 
-适用项目：`libs/cloud_llm_demo`（原始 `cloud-llm-demo` 迁移版）  
+适用项目：`examples/cloud_llm_demo`（原始 `cloud-llm-demo` 迁移版）  
 对应清单：`VOICE_ACTIONS.md`  
 当前验证板：`<board-ip>`
 

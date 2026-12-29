@@ -7,7 +7,7 @@ answers, on-board microphone/STT, Edge TTS, LEDs and voice-commanded Qcar motion
 The example includes local copies of the two libraries it needs:
 
 ```text
-libs/cloud_llm_demo/
+examples/cloud_llm_demo/
 ├── app.yaml                     # web_ui + cloud_llm; API_KEY sentinel
 ├── assets/                      # chat and voice web UI
 ├── sketch/                      # Qcar MCU firmware (motors, servos, sensors, 16 LEDs)
@@ -55,7 +55,7 @@ The app does not contain camera/vision features.
 From the repository root:
 
 ```bash
-python -m unittest discover -s libs/cloud_llm_demo/tests
+python -m unittest discover -s examples/cloud_llm_demo/tests
 ```
 
 The tests stub the App Lab runtime, CloudLLM, microphone and hardware, and verify

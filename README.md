@@ -3,8 +3,9 @@
 Reusable Python libraries extracted from the **Qcar Cloud LLM Demo** and shaped after the
 layering used by SunFounder's PiCar-X (`robot_hat` / `vilib` / product-level library).
 
-The repository contains three importable packages plus the full LLM App Lab application
-under `libs/cloud_llm_demo/`. App-level voice, chat, STT/TTS and Web UI code stays outside
+The repository contains three importable packages under `libs/` and complete App Lab
+application projects under `examples/`, including the full LLM application at
+`examples/cloud_llm_demo/`. App-level voice, chat, STT/TTS and Web UI code stays outside
 the libraries.
 
 ## Packages and application
@@ -14,7 +15,7 @@ the libraries.
 | `libs/robot_hat/` | `robot_hat` | `qcar-robot-hat` | Hardware API over Arduino App Lab `Bridge`: connection, telemetry, motor/PWM, servo, LED, sensors and E-STOP |
 | `libs/vilib/` | `vilib` | `qcar-vilib` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
 | `libs/unoq_car/` | `unoq_car` | `qcar-unoq-car` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
-| `libs/cloud_llm_demo/` | App Lab app | — | Complete Qcar voice + text LLM application, migrated to the libraries |
+| `examples/cloud_llm_demo/` | App Lab app | — | Complete Qcar voice + text LLM application, migrated to the libraries |
 
 `unoq_car` depends on `robot_hat`. `vilib` is independent and optional.
 
@@ -67,8 +68,8 @@ qcar-robot-libs/
 │   │   │   ├── motion.py
 │   │   │   └── safety.py
 │   │   └── tests/
-│   └── cloud_llm_demo/          # complete App Lab LLM app (vendored libs + sketch)
 ├── examples/
+│   ├── cloud_llm_demo/          # complete App Lab LLM app (python + sketch + assets)
 │   ├── camera_snapshot.py
 │   ├── robot_hat_heartbeat.py
 │   └── unoq_car_move.py
@@ -150,12 +151,12 @@ vision.stop()
 
 ## LLM example
 
-`libs/cloud_llm_demo/` is the full Qcar Cloud LLM Demo migrated to the libraries. It is a
+`examples/cloud_llm_demo/` is the full Qcar Cloud LLM Demo migrated to the libraries. It is a
 ready-to-import App Lab application and includes the Qcar `sketch/`, web assets, voice/chat
 code, `requirements.txt` and tests. The libraries it uses are vendored inside its `python/`
 directory, so it can be imported without publishing packages first.
 
-See [`libs/cloud_llm_demo/README.md`](libs/cloud_llm_demo/README.md) for API key setup and
+See [`examples/cloud_llm_demo/README.md`](examples/cloud_llm_demo/README.md) for API key setup and
 run instructions. The API key in the example is blank; configure it in App Lab's CloudLLM
 Brick or in the example's `python/main.py`.
 
@@ -168,7 +169,7 @@ tests use fake App Lab modules and hardware:
 python -m unittest discover -s libs/robot_hat/tests
 python -m unittest discover -s libs/vilib/tests
 python -m unittest discover -s libs/unoq_car/tests
-python -m unittest discover -s libs/cloud_llm_demo/tests
+python -m unittest discover -s examples/cloud_llm_demo/tests
 ```
 
 ## Layer notes
@@ -191,7 +192,7 @@ python -m unittest discover -s libs/cloud_llm_demo/tests
   detection, face/QR recognition and model integration are future additions.
 - Voice parsing, voice session, microphone/STT, Edge TTS, CloudLLM chat, audio routing,
   Web UI and WebSocket message handlers remain application-level code in
-  `libs/cloud_llm_demo/`.
+  `examples/cloud_llm_demo/`.
 - The original app's `python/qcar` and `python/robot_body.py` were replaced by vendored
   `robot_hat` and `unoq_car` packages in the example.
 

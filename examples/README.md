@@ -1,8 +1,8 @@
 # Examples
 
-- The complete LLM application now lives at
-  [`../libs/cloud_llm_demo/`](../libs/cloud_llm_demo/README.md), alongside the libraries.
-  It is a separate App Lab project, not a pip package.
+- **`cloud_llm_demo/`** — the complete App Lab LLM application. It includes its own
+  `python/`, `assets/`, `sketch/` and tests, and is a separate project rather than a pip
+  package. See [`cloud_llm_demo/README.md`](cloud_llm_demo/README.md).
 - **`robot_hat_heartbeat.py`** — low-level Qcar movement with explicit `update()` calls.
 - **`unoq_car_move.py`** — high-level `UnoQCar` timed move and turn.
 - **`camera_snapshot.py`** — capture a JPEG with `vilib.Vision`.
