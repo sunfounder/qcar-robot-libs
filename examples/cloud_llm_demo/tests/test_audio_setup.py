@@ -8,8 +8,9 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
 
-import audio_setup  # noqa: E402
+from llm_demo import audio_setup  # noqa: E402
 
 
 class AudioSetupTests(unittest.TestCase):

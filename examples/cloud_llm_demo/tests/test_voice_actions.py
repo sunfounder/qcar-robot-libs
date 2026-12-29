@@ -8,15 +8,16 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
 
-from unoq_car import (  # noqa: E402
+from llm_demo.unoq_car import (  # noqa: E402
     GIMBAL_SCAN_AMPLITUDE_DEG,
     LED_COLORS,
     LISTENING,
     SPEAKING,
     RobotBody,
 )
-from voice_actions import VoiceActions, requires_confirmation  # noqa: E402
+from llm_demo.voice_actions import VoiceActions, requires_confirmation  # noqa: E402
 
 
 class FakeClock:

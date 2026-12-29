@@ -43,12 +43,17 @@ VOICE_API_KEY = ""
 
 # App Lab may launch main.py from another cwd; keep local modules importable.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# The reusable LLM core is provided by the local llm_demo Brick.
+sys.path.insert(
+    0,
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bricks"),
+)
 
 from arduino.app_bricks.cloud_llm import CloudLLM, CloudModel
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_utils import App, Bridge
 
-from chat_core import (
+from llm_demo.chat_core import (
     MAX_CHARS,
     ChatBusy,
     ChatService,
@@ -59,12 +64,12 @@ from chat_core import (
     clean_text,
     model_id_for_provider,
 )
-from robot_hat import QCar
-from audio_setup import ensure_capture_route
-from mic_test import MicTestSession
-from unoq_car import IDLE, UnoQCar
-from voice_io import Speaker, capture as capture_microphone, transcribe
-from voice_session import VoiceSession
+from llm_demo.robot_hat import QCar
+from llm_demo.audio_setup import ensure_capture_route
+from llm_demo.mic_test import MicTestSession
+from llm_demo.unoq_car import IDLE, UnoQCar
+from llm_demo.voice_io import Speaker, capture as capture_microphone, transcribe
+from llm_demo.voice_session import VoiceSession
 
 SYSTEM_PROMPT = (
     "You are Qcar, a small friendly robot car made with Arduino. "

@@ -9,9 +9,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
 
-from mic_test import MicTestSession  # noqa: E402
-from voice_io import NoAudio, NoSpeech, VoiceCancelled, VoiceError  # noqa: E402
+from llm_demo.mic_test import MicTestSession  # noqa: E402
+from llm_demo.voice_io import NoAudio, NoSpeech, VoiceCancelled, VoiceError  # noqa: E402
 
 
 class MicTestSessionTests(unittest.TestCase):

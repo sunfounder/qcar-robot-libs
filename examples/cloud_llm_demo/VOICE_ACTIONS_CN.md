@@ -5,8 +5,9 @@
 当前验证板：`<board-ip>`
 
 > 说明：这是原始 LLM Demo 的语音动作文档。当前示例已把原来的 `python/qcar` 和
-> `python/robot_body.py` 替换为 `python/robot_hat` 和 `python/unoq_car`；文中出现的
-> 旧文件名用于对照原始项目结构，动作和命令本身在当前示例中仍然适用。
+> `python/robot_body.py` 迁移到 `bricks/llm_demo/robot_hat` 和
+> `bricks/llm_demo/unoq_car`；文中出现的旧文件名用于对照原始项目结构，动作和命令
+> 本身在当前示例中仍然适用。
 
 > 这是给研发和测试看的接入说明。产品面向英文客户，**语音命令和车端语音回复都是英文**；本文中的中文仅用于解释。
 

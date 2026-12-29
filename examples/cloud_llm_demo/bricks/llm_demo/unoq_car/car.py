@@ -81,7 +81,7 @@ class UnoQCar:
 
     def __init__(self, car=None, *, now=time.monotonic, log=print):
         if car is None:
-            from robot_hat import QCar
+            from ..robot_hat import QCar
 
             car = QCar()
         self.car = car

@@ -69,7 +69,12 @@ qcar-robot-libs/
 │   │   │   └── safety.py
 │   │   └── tests/
 ├── examples/
-│   ├── cloud_llm_demo/          # complete App Lab LLM app (python + sketch + assets)
+│   ├── cloud_llm_demo/          # complete App Lab LLM app
+│   │   ├── app.yaml
+│   │   ├── bricks/llm_demo/     # reusable voice/chat/robot Brick
+│   │   ├── python/main.py       # host WebUI wiring
+│   │   ├── assets/
+│   │   └── sketch/
 │   ├── camera_snapshot.py
 │   ├── robot_hat_heartbeat.py
 │   └── unoq_car_move.py
@@ -152,9 +157,10 @@ vision.stop()
 ## LLM example
 
 `examples/cloud_llm_demo/` is the full Qcar Cloud LLM Demo migrated to the libraries. It is a
-ready-to-import App Lab application and includes the Qcar `sketch/`, web assets, voice/chat
-code, `requirements.txt` and tests. The libraries it uses are vendored inside its `python/`
-directory, so it can be imported without publishing packages first.
+ready-to-import App Lab application and includes the Qcar `sketch/`, web assets, tests and a
+thin host `python/main.py`. The reusable voice/chat/robot core is packaged as the local
+`bricks/llm_demo/` Brick, which vendors `robot_hat`, `unoq_car` and the voice modules so the
+example can run without publishing packages to PyPI.
 
 See [`examples/cloud_llm_demo/README.md`](examples/cloud_llm_demo/README.md) for API key setup and
 run instructions. The API key in the example is blank; configure it in App Lab's CloudLLM
@@ -190,11 +196,13 @@ python -m unittest discover -s examples/cloud_llm_demo/tests
   - `RobotBody` remains an alias of `UnoQCar`.
 - `vilib` is a new minimal camera wrapper. The LLM demo has no camera/vision code;
   detection, face/QR recognition and model integration are future additions.
-- Voice parsing, voice session, microphone/STT, Edge TTS, CloudLLM chat, audio routing,
-  Web UI and WebSocket message handlers remain application-level code in
-  `examples/cloud_llm_demo/`.
-- The original app's `python/qcar` and `python/robot_body.py` were replaced by vendored
-  `robot_hat` and `unoq_car` packages in the example.
+- `examples/cloud_llm_demo/bricks/llm_demo/` is the reusable Brick: it contains the voice
+  modules, intent/action layer, conversation session, microphone diagnostic, `robot_hat` and
+  `unoq_car`. The host App keeps `app.yaml`, `assets/`, `python/main.py` and `sketch/`.
+- CloudLLM setup, Web UI wiring and WebSocket message handlers remain application-level code
+  in `examples/cloud_llm_demo/python/main.py`.
+- The original app's `python/qcar`, `python/robot_body.py` and voice modules were replaced by
+  imports from the vendored Brick and libraries.
 
 ## Before publishing
 

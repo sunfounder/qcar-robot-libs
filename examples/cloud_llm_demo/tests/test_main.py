@@ -16,6 +16,9 @@ PYTHON_DIR = Path(__file__).resolve().parent.parent / "python"
 MAIN_PATH = PYTHON_DIR / "main.py"
 if str(PYTHON_DIR) not in sys.path:
     sys.path.insert(0, str(PYTHON_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
+
+from llm_demo import robot_hat as brick_robot_hat  # noqa: E402
 
 
 class FakeCloudModel:
@@ -156,6 +159,8 @@ def install_stubs() -> None:
     qcar_module = types.ModuleType("qcar")
     qcar_module.QCar = FakeQCar
     sys.modules["qcar"] = qcar_module
+    # main.py imports the Brick's robot_hat facade; point it at the fake car.
+    brick_robot_hat.QCar = FakeQCar
 
 
 install_stubs()

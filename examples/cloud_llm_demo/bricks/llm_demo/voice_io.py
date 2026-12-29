@@ -25,7 +25,7 @@ import wave
 from collections import deque
 from pathlib import Path
 
-from audio_setup import card_index, ensure_capture_route
+from .audio_setup import card_index, ensure_capture_route
 
 STT_URL = "https://api.openai.com/v1/audio/transcriptions"
 STT_MODEL = "gpt-transcribe"

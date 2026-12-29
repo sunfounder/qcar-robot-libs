@@ -9,9 +9,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
 
-from voice_io import NoSpeech, VoiceCancelled  # noqa: E402
-from voice_session import VoiceSession, parse_voice_command  # noqa: E402
+from llm_demo.voice_io import NoSpeech, VoiceCancelled  # noqa: E402
+from llm_demo.voice_session import VoiceSession, parse_voice_command  # noqa: E402
 
 
 class FakeBody:

@@ -11,7 +11,7 @@ from __future__ import annotations
 import threading
 import time
 
-from voice_io import NoAudio, NoSpeech, VoiceCancelled
+from .voice_io import NoAudio, NoSpeech, VoiceCancelled
 
 
 class MicTestSession:

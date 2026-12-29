@@ -11,16 +11,16 @@ from __future__ import annotations
 import threading
 import time
 
-from chat_core import ChatBusy
-from unoq_car import ERROR, IDLE, LISTENING, SPEAKING, THINKING, TURN_DURATION_S
-from voice_actions import (
+from .chat_core import ChatBusy
+from .unoq_car import ERROR, IDLE, LISTENING, SPEAKING, THINKING, TURN_DURATION_S
+from .voice_actions import (
     ActionResult,
     VoiceActions,
     confirmation_prompt,
     requires_confirmation,
 )
-from voice_intents import normalize_voice_text, parse_voice_command
-from voice_io import NoSpeech, VoiceCancelled
+from .voice_intents import normalize_voice_text, parse_voice_command
+from .voice_io import NoSpeech, VoiceCancelled
 
 _CONFIRM_WORDS = {"confirm", "yes", "yes confirm", "do it", "go ahead", "proceed", "confirmed"}
 _CANCEL_WORDS = {"cancel", "no", "abort", "never mind", "nevermind", "stop"}

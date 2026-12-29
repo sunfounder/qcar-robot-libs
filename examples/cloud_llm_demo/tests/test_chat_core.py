@@ -8,8 +8,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bricks"))
 
-from chat_core import (  # noqa: E402
+from llm_demo.chat_core import (  # noqa: E402
     MAX_CHARS,
     ChatBusy,
     ChatService,
