@@ -1,6 +1,6 @@
 """High-level qcar_body example.
 
-Run this inside an Arduino App Lab Python environment with the Qcar sketch.
+Run this inside an Arduino App Lab Python environment after flashing the Qcar firmware.
 The helper loop keeps tick() alive while timed motions are active.
 """
 

@@ -17,8 +17,9 @@ Included:
 - vendored `qcar_hardware` and `qcar_body` libraries
 - a small `app.run()` entry point that starts the WebUI and heartbeat loop
 
-The host App still supplies the Qcar `sketch/` and the API key. A Brick cannot
-contain or flash an App Lab sketch.
+The host App supplies the CloudLLM API key. The Qcar firmware is flashed separately
+from `firmware/qcar_llm/` at the repository root; a Brick cannot contain or flash an
+App Lab sketch, and the Brick release does not include it.
 
 ## Features
 
@@ -30,7 +31,7 @@ contain or flash an App Lab sketch.
 
 ## Prerequisites
 
-- Arduino UNO Q with a Qcar-compatible robot and its Qcar firmware/sketch.
+- Arduino UNO Q with a Qcar-compatible robot and its Qcar firmware flashed separately.
 - App Lab with:
   - `arduino:cloud_llm`
   - `sunfounder:sunfounder_llm`
@@ -61,18 +62,16 @@ from sunfounder.sunfounder_llm.app import run
 run()
 ```
 
-The host App still needs `sketch/`:
+The host App itself needs only:
 
 ```text
 my-app/
 ├── app.yaml
-├── python/main.py
-└── sketch/
-    ├── sketch.ino
-    └── sketch.yaml
+└── python/main.py
 ```
 
-The reference host is `examples/sunfounder_llm/`.
+Flash the Qcar firmware from `firmware/qcar_llm/` separately before expecting robot
+motion or MCU telemetry. The reference host App is `examples/sunfounder_llm/`.
 
 ## Web UI and assets
 
@@ -118,8 +117,8 @@ See [`docs/API.md`](../../../docs/API.md) in the repository for details.
 - `ChatUnavailable`: no usable API key/LLM provider configuration.
 - `ChatBusy`: a chat request is already running.
 - `NoSpeech` / `NoAudio` / `VoiceCancelled`: microphone/transcription outcomes.
-- Robot calls fail or report MCU offline when the host App's Qcar sketch is not
-  running or the board is disconnected.
+- Robot calls fail or report MCU offline when the Qcar firmware is not flashed/running
+  or the board is disconnected.
 
 ## License
 

@@ -1,8 +1,8 @@
 """Qcar Cloud LLM voice assistant Brick.
 
 This Brick packages the voice/chat/robot runtime and its own Web UI. The host
-App supplies the Qcar ``sketch/`` and the API key, and calls
-``sunfounder.sunfounder_llm.app.run()``.
+App supplies the API key, and calls ``sunfounder.sunfounder_llm.app.run()``. The
+Qcar firmware is flashed separately and is not part of this Brick.
 """
 
 __version__ = "1.2.0"

@@ -17,7 +17,8 @@ run()
 
 `run()` creates the Brick's own `WebUI` (port 7000, assets from the Brick's
 `static/`) and the Qcar heartbeat loop. The host App's `main.py` can be just
-those two lines. The host still needs `sketch/` and the CloudLLM API key.
+those two lines. The host supplies the CloudLLM API key; the Qcar firmware in
+`firmware/qcar_llm/` is flashed separately and is not part of the Brick release.
 
 ## Bundled front end
 
@@ -95,7 +96,7 @@ Exceptions: `VoiceError`, `NoAudio`, `NoSpeech`, `VoiceCancelled`.
 
 ## Host requirements
 
-- App `sketch/` (App Lab cannot flash a sketch from a Brick).
+- Qcar firmware flashed separately (App Lab cannot flash a sketch from a Brick).
 - `arduino:cloud_llm` for the API key.
 - A user-owned API key; no key is embedded in the Brick.
 - `VOICE_API_KEY` is an optional Brick variable for OpenAI STT when the chat

@@ -1,6 +1,6 @@
 """Low-level qcar_hardware example.
 
-Run this inside an Arduino App Lab Python environment that has the Qcar sketch
+Run this inside an Arduino App Lab Python environment after flashing the Qcar firmware
 flashed. It sends a short forward pulse while keeping the 20 Hz heartbeat alive.
 """
 

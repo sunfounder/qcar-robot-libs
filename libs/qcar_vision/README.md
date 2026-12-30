@@ -44,8 +44,8 @@ correction. `Vision.start()` applies it before opening the camera.
   Python runtime. The supplied `camera` argument can be a fake camera for tests.
 - OpenCV is optional at import time; `capture()` works without it, while `latest_jpeg()`
   needs OpenCV.
-- The import name `qcar_vision` overlaps with SunFounder's Raspberry Pi vision package; avoid
-  installing both in the same Python environment unless intentional.
+- `qcar_vision` is a Qcar-specific package name; it is separate from the packages used by
+  SunFounder's other robot projects.
 - Face, colour, object, QR and other detectors are not implemented in this first release.
 
 ## Tests

@@ -3,13 +3,14 @@
 This is the minimal host App for the **`sunfounder:sunfounder_llm`** Brick.
 
 The Brick owns the voice/chat/robot runtime **and the Web UI assets**. The host
-App only supplies the Qcar `sketch/` and the API key configuration.
+App supplies the API key configuration. The Qcar MCU firmware is a separate
+repository asset under `firmware/qcar_llm/` and is not part of this App or the
+Brick release.
 
 ```text
 examples/sunfounder_llm/
 ├── app.yaml                     # cloud_llm + sunfounder:sunfounder_llm
 ├── python/main.py               # imports the Brick and starts its run()
-├── sketch/                      # Qcar MCU firmware
 ├── tests/                       # 81 host/core tests
 ├── VOICE_ACTIONS_CN.md          # voice-command reference (Chinese)
 └── README.md
@@ -50,10 +51,12 @@ The host App does not need `assets/` or a local Brick copy.
 
 1. Install the `sunfounder:sunfounder_llm` Brick on the board (or use the
    Community Bricks catalog when published).
-2. Copy/import this folder as an App Lab App. Its `sketch/` is flashed with
-   the App.
-3. Put your API key in the App Lab **CloudLLM** Brick Configuration.
-4. Start the App. The Brick starts its own WebUI and opens at:
+2. Flash the Qcar firmware from `firmware/qcar_llm/` separately (for example,
+   copy its `sketch.ino` and `sketch.yaml` into an App Lab App's `sketch/`
+   directory once). This example App deliberately has no sketch.
+3. Copy/import this folder as an App Lab App.
+4. Put your API key in the App Lab **CloudLLM** Brick Configuration.
+5. Start the App. The Brick starts its own WebUI and opens at:
 
 ```text
 http://<board-ip>:7000/

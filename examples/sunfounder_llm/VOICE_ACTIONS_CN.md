@@ -184,7 +184,7 @@
 | `src/sunfounder/sunfounder_llm/voice_io.py` | STT、Edge TTS、扬声器音量（当前 `HARDWARE_VOLUME = 8`） |
 | `src/sunfounder/sunfounder_llm/audio_setup.py` | 启动时/采集前配置声卡麦克风路由 |
 | `src/sunfounder/sunfounder_llm/app.py` | 初始化、WebUI/Socket.IO、音频/语音/车身组装 |
-| `sketch/sketch.ino` | MCU 实时控制：电机、舵机、超声波、灰度、灯带、看门狗 |
+| `firmware/qcar_llm/sketch.ino` | MCU 实时控制：电机、舵机、超声波、灰度、灯带、看门狗（独立固件，不在 Brick 发布包中） |
 | `tests/test_voice_session.py`、`tests/test_voice_actions.py` | 解析、动作和确认流程测试 |
 
 新增一个语音动作的推荐流程：

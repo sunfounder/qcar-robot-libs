@@ -66,8 +66,9 @@ The sketch must implement the commands used by the components, including `ping`,
 
 ## Firmware note
 
-The Python package does not contain the MCU sketch and cannot flash it. The Qcar sketch is
-the real-time firmware; without it, Bridge calls fail. See the top-level README.
+The Python package does not contain the MCU firmware and cannot flash it. The Qcar firmware
+lives in `firmware/qcar_llm/` at the repository root and must be flashed separately; without
+it, Bridge calls fail.
 
 ## Tests
 

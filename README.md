@@ -16,7 +16,7 @@ The project is MIT licensed.
 | `libs/qcar_hardware/` | `qcar_hardware` | `qcar-hardware` | Hardware API over Arduino App Lab `Bridge`: connection, telemetry, motor/PWM, servo, LED, sensors and E-STOP |
 | `libs/qcar_vision/` | `qcar_vision` | `qcar-vision` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
 | `libs/qcar_body/` | `qcar_body` | `qcar-body` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
-| `examples/sunfounder_llm/` | App Lab app | — | Minimal host App for the SunFounder LLM Brick; supplies the Qcar sketch |
+| `examples/sunfounder_llm/` | App Lab app | — | Minimal Python/UI host App for the SunFounder LLM Brick; Qcar firmware is separate |
 | `src/sunfounder/sunfounder_llm/` | `sunfounder.sunfounder_llm` | Brick | SunFounder LLM Brick with its own Web UI, voice/chat/robot runtime and static assets |
 
 `qcar_body` depends on `qcar_hardware`. `qcar_vision` is independent and optional.
@@ -81,11 +81,14 @@ qcar-robot-libs/
 │           ├── static/          # HTML/CSS/JS front end inside the Brick
 │           └── ...
 ├── examples/
-│   └── sunfounder_llm/          # minimal host App
+│   └── sunfounder_llm/          # minimal host App (Python + UI)
 │       ├── app.yaml
 │       ├── python/main.py       # imports Brick run()
-│       ├── sketch/              # Qcar MCU firmware
 │       └── tests/
+├── firmware/
+│   └── qcar_llm/                # full Qcar MCU firmware, flashed separately
+│       ├── sketch.ino
+│       └── sketch.yaml
 ├── snippets/                    # plain Python usage snippets (not registry examples)
 ├── docs/
 │   └── API.md
@@ -99,14 +102,15 @@ qcar-robot-libs/
 
 ## Requirements
 
-- Arduino UNO Q with the Qcar sketch providing the `Bridge` commands used by `qcar_hardware`.
+- Arduino UNO Q with the Qcar firmware flashed separately, providing the `Bridge` commands used by `qcar_hardware`.
 - Arduino App Lab's Python runtime for `arduino.app_utils` / `arduino.app_peripherals`.
 - A CSI camera for `qcar_vision.Vision`; OpenCV for JPEG encoding.
 - Python 3.10+ for development and tests.
 
-The Qcar sketch is not included in the Python packages. It must be supplied by the
-application (the App Lab app's `sketch/` directory). `qcar_hardware` is the Linux-side client,
-analogous to SunFounder's `qcar_hardware`, while the firmware runs on the Qcar MCU.
+The Qcar firmware is not included in the Python packages or in the Brick release. It lives in
+`firmware/qcar_llm/` and must be flashed separately, for example by copying `sketch.ino` and
+`sketch.yaml` into an App Lab App's `sketch/` directory once. `qcar_hardware` is the Linux-side
+client; the firmware runs on the Qcar MCU.
 
 ## Install for development
 
@@ -130,7 +134,7 @@ above.
 
 ## Quick start
 
-Inside an App Lab app that has the Qcar sketch:
+After flashing the Qcar firmware, inside an App Lab app:
 
 ```python
 import time
@@ -183,8 +187,9 @@ from sunfounder.sunfounder_llm.app import run
 run()
 ```
 
-The host App still supplies the Qcar `sketch/` and the CloudLLM API key; it no longer
-contains `assets/`, WebUI handlers or a local Brick copy. See
+The host App supplies the CloudLLM API key. Qcar firmware is flashed separately and is not part
+of the Brick release. The host no longer contains `sketch/`, `assets/`, WebUI handlers or a local
+Brick copy. See
 [`examples/sunfounder_llm/README.md`](examples/sunfounder_llm/README.md) and
 [`src/sunfounder/sunfounder_llm/README.md`](src/sunfounder/sunfounder_llm/README.md).
 
@@ -226,7 +231,8 @@ python -m unittest discover -s examples/sunfounder_llm/tests
 - `src/sunfounder/sunfounder_llm/` is the Brick: it contains the voice modules, intent/action
   layer, conversation session, microphone diagnostic, `qcar_hardware`, `qcar_body`, the WebUI
   runtime in `app.py` and the static front end in `static/`.
-- The host App keeps only `app.yaml`, `python/main.py` (calls `app.run()`) and `sketch/`.
+- The host App keeps only `app.yaml` and `python/main.py` (which calls `app.run()`); the Qcar
+  firmware is a separate top-level `firmware/qcar_llm/` asset.
 - CloudLLM setup, Web UI wiring and WebSocket message handlers run from the Brick's
   `app.py`; the host does not duplicate them.
 - The original app's `python/qcar`, `python/robot_body.py` and voice modules were replaced by
