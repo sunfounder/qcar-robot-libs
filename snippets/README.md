@@ -1,8 +1,8 @@
 # Python snippets
 
-- **`robot_hat_heartbeat.py`** — low-level Qcar movement with explicit `update()` calls.
-- **`unoq_car_move.py`** — high-level `UnoQCar` timed move and turn.
-- **`camera_snapshot.py`** — capture a JPEG with `vilib.Vision`.
+- **`qcar_hardware_heartbeat.py`** — low-level Qcar movement with explicit `update()` calls.
+- **`qcar_body_move.py`** — high-level `UnoQCar` timed move and turn.
+- **`camera_snapshot.py`** — capture a JPEG with `qcar_vision.Vision`.
 
 The small scripts require the Arduino App Lab Python environment and the appropriate
 hardware. They do not run on a normal desktop Python installation. For the complete

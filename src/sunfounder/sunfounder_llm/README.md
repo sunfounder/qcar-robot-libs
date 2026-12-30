@@ -14,7 +14,7 @@ Included:
 - the listening/thinking/speaking conversation session
 - microphone diagnostic
 - the compiled front end under `static/`
-- vendored `robot_hat` and `unoq_car` libraries
+- vendored `qcar_hardware` and `qcar_body` libraries
 - a small `app.run()` entry point that starts the WebUI and heartbeat loop
 
 The host App still supplies the Qcar `sketch/` and the API key. A Brick cannot
@@ -48,7 +48,7 @@ bricks:
       variables:
         API_KEY: EDIT_API_KEY_IN_MAIN_PY
   - sunfounder:sunfounder_llm:
-      version: "1.1.0"
+      version: "1.2.0"
       variables:
         VOICE_API_KEY: ""
 ```
@@ -123,5 +123,5 @@ See [`docs/API.md`](../../../docs/API.md) in the repository for details.
 
 ## License
 
-MIT. The vendored `robot_hat` and `unoq_car` libraries are part of this
+MIT. The vendored `qcar_hardware` and `qcar_body` libraries are part of this
 repository under the same license.

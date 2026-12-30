@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
-from sunfounder.sunfounder_llm.unoq_car import (  # noqa: E402
+from sunfounder.sunfounder_llm.qcar_body import (  # noqa: E402
     GIMBAL_SCAN_AMPLITUDE_DEG,
     LED_COLORS,
     LISTENING,

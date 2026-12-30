@@ -55,10 +55,10 @@ from sunfounder.sunfounder_llm.chat_core import (
     clean_text,
     model_id_for_provider,
 )
-from sunfounder.sunfounder_llm.robot_hat import QCar
+from sunfounder.sunfounder_llm.qcar_hardware import QCar
 from sunfounder.sunfounder_llm.audio_setup import ensure_capture_route
 from sunfounder.sunfounder_llm.mic_test import MicTestSession
-from sunfounder.sunfounder_llm.unoq_car import IDLE, UnoQCar
+from sunfounder.sunfounder_llm.qcar_body import IDLE, UnoQCar
 from sunfounder.sunfounder_llm.voice_io import Speaker, capture as capture_microphone, transcribe
 from sunfounder.sunfounder_llm.voice_session import VoiceSession
 

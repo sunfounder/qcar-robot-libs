@@ -5,7 +5,7 @@ App supplies the Qcar ``sketch/`` and the API key, and calls
 ``sunfounder.sunfounder_llm.app.run()``.
 """
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 from .audio_setup import card_index, ensure_capture_route
 from .chat_core import (
@@ -20,8 +20,8 @@ from .chat_core import (
     model_id_for_provider,
 )
 from .mic_test import MicTestSession
-from .robot_hat import QCar, QCarConfig, Telemetry
-from .unoq_car import IDLE, LISTENING, SPEAKING, THINKING, ERROR, UnoQCar
+from .qcar_hardware import QCar, QCarConfig, Telemetry
+from .qcar_body import IDLE, LISTENING, SPEAKING, THINKING, ERROR, UnoQCar
 from .voice_actions import ActionResult, VoiceActions, requires_confirmation
 from .voice_intents import normalize_voice_text, parse_voice_command
 from .voice_io import NoAudio, NoSpeech, Speaker, VoiceCancelled, VoiceError, capture, transcribe

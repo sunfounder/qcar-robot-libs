@@ -1,11 +1,11 @@
-"""Capture a JPEG snapshot with vilib.
+"""Capture a JPEG snapshot with qcar_vision.
 
 Run this inside an Arduino App Lab Python environment with a CSI camera.
 """
 
 from pathlib import Path
 
-from vilib import Vision
+from qcar_vision import Vision
 
 
 def main():

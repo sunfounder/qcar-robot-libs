@@ -12,7 +12,7 @@ import threading
 import time
 
 from .chat_core import ChatBusy
-from .unoq_car import ERROR, IDLE, LISTENING, SPEAKING, THINKING, TURN_DURATION_S
+from .qcar_body import ERROR, IDLE, LISTENING, SPEAKING, THINKING, TURN_DURATION_S
 from .voice_actions import (
     ActionResult,
     VoiceActions,

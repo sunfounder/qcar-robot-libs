@@ -10,7 +10,7 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass
 
-from .unoq_car import GIMBAL_PAN_STEP_DEG, GIMBAL_TILT_STEP_DEG
+from .qcar_body import GIMBAL_PAN_STEP_DEG, GIMBAL_TILT_STEP_DEG
 from .voice_intents import COLORS, SUPPORTED_HELP_TEXT, UNSUPPORTED_REPLIES
 
 

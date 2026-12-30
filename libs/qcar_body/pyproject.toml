@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qcar-body"
+version = "0.1.0"
+description = "High-level body controller for the Arduino UNO Q Qcar robot"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Qcar Robot Library Contributors" },
+]
+keywords = ["qcar", "arduino", "unoq", "robot"]
+dependencies = [
+  "qcar-hardware>=0.1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/sunfounder/qcar-robot-libs"
+
+[tool.setuptools.packages.find]
+include = ["qcar_body*"]

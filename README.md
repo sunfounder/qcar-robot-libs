@@ -1,7 +1,8 @@
 # Qcar Robot Libraries
 
-Reusable Python libraries extracted from the **Qcar Cloud LLM Demo** and shaped after the
-layering used by SunFounder's PiCar-X (`robot_hat` / `vilib` / product-level library).
+Reusable Qcar-specific Python libraries for the new Qcar robot. The three layers use
+Qcar's own package names and do not reuse the package names of SunFounder's other robot
+projects.
 
 The repository contains three importable packages under `libs/`, the Registry-ready
 `sunfounder:sunfounder_llm` Brick under `src/`, and complete App Lab application projects under
@@ -12,20 +13,20 @@ The project is MIT licensed.
 
 | Directory | Import name | Distribution name | Responsibility |
 | --- | --- | --- | --- |
-| `libs/robot_hat/` | `robot_hat` | `qcar-robot-hat` | Hardware API over Arduino App Lab `Bridge`: connection, telemetry, motor/PWM, servo, LED, sensors and E-STOP |
-| `libs/vilib/` | `vilib` | `qcar-vilib` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
-| `libs/unoq_car/` | `unoq_car` | `qcar-unoq-car` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
+| `libs/qcar_hardware/` | `qcar_hardware` | `qcar-hardware` | Hardware API over Arduino App Lab `Bridge`: connection, telemetry, motor/PWM, servo, LED, sensors and E-STOP |
+| `libs/qcar_vision/` | `qcar_vision` | `qcar-vision` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
+| `libs/qcar_body/` | `qcar_body` | `qcar-body` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
 | `examples/sunfounder_llm/` | App Lab app | — | Minimal host App for the SunFounder LLM Brick; supplies the Qcar sketch |
 | `src/sunfounder/sunfounder_llm/` | `sunfounder.sunfounder_llm` | Brick | SunFounder LLM Brick with its own Web UI, voice/chat/robot runtime and static assets |
 
-`unoq_car` depends on `robot_hat`. `vilib` is independent and optional.
+`qcar_body` depends on `qcar_hardware`. `qcar_vision` is independent and optional.
 
 ```text
-robot_hat       Python hardware API    (like robot_hat for PiCar-X)
+qcar_hardware    low-level hardware API over App Lab Bridge
     ↑
-unoq_car        high-level robot API   (like picarx for PiCar-X)
+qcar_body        high-level Qcar body controller
 
-vilib           camera / future vision (like vilib for PiCar-X)
+qcar_vision      camera / future vision
 
 sunfounder_llm   full Brick + host     (voice, LLM, STT/TTS, Brick-owned web UI)
 ```
@@ -35,10 +36,10 @@ sunfounder_llm   full Brick + host     (voice, LLM, STT/TTS, Brick-owned web UI)
 ```text
 qcar-robot-libs/
 ├── libs/
-│   ├── robot_hat/
+│   ├── qcar_hardware/
 │   │   ├── pyproject.toml
 │   │   ├── README.md
-│   │   ├── robot_hat/
+│   │   ├── qcar_hardware/
 │   │   │   ├── __init__.py
 │   │   │   ├── bridge.py
 │   │   │   ├── config.py
@@ -51,18 +52,18 @@ qcar-robot-libs/
 │   │   │   ├── robot.py
 │   │   │   └── telemetry.py
 │   │   └── tests/
-│   ├── vilib/
+│   ├── qcar_vision/
 │   │   ├── pyproject.toml
 │   │   ├── README.md
-│   │   ├── vilib/
+│   │   ├── qcar_vision/
 │   │   │   ├── __init__.py
 │   │   │   ├── camera_color.py
 │   │   │   └── vision.py
 │   │   └── tests/
-│   ├── unoq_car/
+│   ├── qcar_body/
 │   │   ├── pyproject.toml
 │   │   ├── README.md
-│   │   ├── unoq_car/
+│   │   ├── qcar_body/
 │   │   │   ├── __init__.py
 │   │   │   ├── car.py
 │   │   │   ├── expressive.py
@@ -98,23 +99,23 @@ qcar-robot-libs/
 
 ## Requirements
 
-- Arduino UNO Q with the Qcar sketch providing the `Bridge` commands used by `robot_hat`.
+- Arduino UNO Q with the Qcar sketch providing the `Bridge` commands used by `qcar_hardware`.
 - Arduino App Lab's Python runtime for `arduino.app_utils` / `arduino.app_peripherals`.
-- A CSI camera for `vilib.Vision`; OpenCV for JPEG encoding.
+- A CSI camera for `qcar_vision.Vision`; OpenCV for JPEG encoding.
 - Python 3.10+ for development and tests.
 
 The Qcar sketch is not included in the Python packages. It must be supplied by the
-application (the App Lab app's `sketch/` directory). `robot_hat` is the Linux-side client,
-analogous to SunFounder's `robot_hat`, while the firmware runs on the Qcar MCU.
+application (the App Lab app's `sketch/` directory). `qcar_hardware` is the Linux-side client,
+analogous to SunFounder's `qcar_hardware`, while the firmware runs on the Qcar MCU.
 
 ## Install for development
 
 From the repository root:
 
 ```bash
-python -m pip install -e ./libs/robot_hat
-python -m pip install -e ./libs/vilib
-python -m pip install -e ./libs/unoq_car
+python -m pip install -e ./libs/qcar_hardware
+python -m pip install -e ./libs/qcar_vision
+python -m pip install -e ./libs/qcar_body
 ```
 
 or:
@@ -135,7 +136,7 @@ Inside an App Lab app that has the Qcar sketch:
 import time
 
 from arduino.app_utils import App
-from unoq_car import UnoQCar
+from qcar_body import UnoQCar
 
 car = UnoQCar()
 
@@ -159,7 +160,7 @@ else:
 Camera capture:
 
 ```python
-from vilib import Vision
+from qcar_vision import Vision
 
 vision = Vision()          # default 640x480, 10 fps; uses the UNO Q CSI camera
 vision.start()
@@ -170,7 +171,7 @@ vision.stop()
 
 ## SunFounder LLM Brick
 
-`src/sunfounder/sunfounder_llm/` is the complete Brick, version 1.1.0. It contains the
+`src/sunfounder/sunfounder_llm/` is the complete Brick, version 1.2.0. It contains the
 voice/chat/robot runtime **and** the Web UI assets in `static/`. The Brick starts its own
 App Lab `WebUI` on port 7000 and declares `requires_display: webview`.
 
@@ -198,15 +199,15 @@ The library tests use fake cars/cameras and do not need a board or OpenCV. The e
 tests use fake App Lab modules and hardware:
 
 ```bash
-python -m unittest discover -s libs/robot_hat/tests
-python -m unittest discover -s libs/vilib/tests
-python -m unittest discover -s libs/unoq_car/tests
+python -m unittest discover -s libs/qcar_hardware/tests
+python -m unittest discover -s libs/qcar_vision/tests
+python -m unittest discover -s libs/qcar_body/tests
 python -m unittest discover -s examples/sunfounder_llm/tests
 ```
 
 ## Layer notes
 
-- `robot_hat` hardware components:
+- `qcar_hardware` hardware components:
   - `device.py`: Bridge transport, telemetry, connection/heartbeat state.
   - `motor.py`: wheel PWM and differential-drive commands, target state and heartbeat.
   - `servo.py`: pan/tilt servo angle state, limits and center.
@@ -214,16 +215,16 @@ python -m unittest discover -s examples/sunfounder_llm/tests
   - `sensors.py`: ultrasonic, grayscale and battery views over telemetry.
   - `safety.py`: E-STOP and MCU auto-guard commands.
   - `robot.py`: `QCar` facade that composes the components and preserves the old API.
-- `unoq_car` modules:
+- `qcar_body` modules:
   - `car.py`: `UnoQCar` high-level controller.
   - `motion.py`: open-loop motion limits and conversions.
   - `safety.py`: local motion-safety defaults and gating.
   - `expressive.py`: LED, head and wheel expression presets.
   - `RobotBody` remains an alias of `UnoQCar`.
-- `vilib` is a new minimal camera wrapper. The LLM demo has no camera/vision code;
+- `qcar_vision` is a new minimal camera wrapper. The LLM demo has no camera/vision code;
   detection, face/QR recognition and model integration are future additions.
 - `src/sunfounder/sunfounder_llm/` is the Brick: it contains the voice modules, intent/action
-  layer, conversation session, microphone diagnostic, `robot_hat`, `unoq_car`, the WebUI
+  layer, conversation session, microphone diagnostic, `qcar_hardware`, `qcar_body`, the WebUI
   runtime in `app.py` and the static front end in `static/`.
 - The host App keeps only `app.yaml`, `python/main.py` (calls `app.run()`) and `sketch/`.
 - CloudLLM setup, Web UI wiring and WebSocket message handlers run from the Brick's
@@ -236,9 +237,9 @@ python -m unittest discover -s examples/sunfounder_llm/tests
 - The project license is MIT (`LICENSE`).
 - The `Repository` URLs in each `pyproject.toml` point at this GitHub repository.
 - Decide whether to publish the packages separately or provide them through a Custom Brick.
-- The import names `robot_hat` and `vilib` overlap with SunFounder's Raspberry Pi packages;
-  do not install both in the same Python environment unless intentional. Distribution names
-  are prefixed with `qcar-` to reduce PyPI collisions.
+- The package and import names (`qcar_hardware`, `qcar_body`, `qcar_vision`) are Qcar-specific;
+  do not rename them back to packages from SunFounder's other robot projects.
+- Distribution names are `qcar-hardware`, `qcar-body` and `qcar-vision`.
 - For the Brick Registry, the GitHub repository must be public, the release tag must equal
   the `version` in `src/sunfounder/sunfounder_llm/brick_config.yaml`, and the release workflow must run
   successfully before submitting the Brick.

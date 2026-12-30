@@ -17,7 +17,7 @@ MAIN_PATH = SRC_DIR / "sunfounder" / "sunfounder_llm" / "app.py"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from sunfounder.sunfounder_llm import robot_hat as brick_robot_hat  # noqa: E402
+from sunfounder.sunfounder_llm import qcar_hardware as brick_qcar_hardware  # noqa: E402
 
 
 class FakeCloudModel:
@@ -158,8 +158,8 @@ def install_stubs() -> None:
     qcar_module = types.ModuleType("qcar")
     qcar_module.QCar = FakeQCar
     sys.modules["qcar"] = qcar_module
-    # main.py imports the Brick's robot_hat facade; point it at the fake car.
-    brick_robot_hat.QCar = FakeQCar
+    # main.py imports the Brick's qcar_hardware facade; point it at the fake car.
+    brick_qcar_hardware.QCar = FakeQCar
 
 
 install_stubs()

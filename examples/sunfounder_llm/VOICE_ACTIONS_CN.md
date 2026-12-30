@@ -5,8 +5,8 @@
 当前验证板：`<board-ip>`
 
 > 说明：这是原始 LLM Demo 的语音动作文档。当前示例已把原来的 `python/qcar` 和
-> `src/sunfounder/sunfounder_llm/unoq_car/car.py` 迁移到 `src/sunfounder/sunfounder_llm/robot_hat` 和
-> `src/sunfounder/sunfounder_llm/unoq_car`；文中出现的旧文件名用于对照原始项目结构，动作和命令
+> `src/sunfounder/sunfounder_llm/qcar_body/car.py` 迁移到 `src/sunfounder/sunfounder_llm/qcar_hardware` 和
+> `src/sunfounder/sunfounder_llm/qcar_body`；文中出现的旧文件名用于对照原始项目结构，动作和命令
 > 本身在当前示例中仍然适用。
 
 > 这是给研发和测试看的接入说明。产品面向英文客户，**语音命令和车端语音回复都是英文**；本文中的中文仅用于解释。
@@ -179,7 +179,7 @@
 |---|---|
 | `src/sunfounder/sunfounder_llm/voice_intents.py` | 英文语句 → Intent ID + slots；可用/不可用意图的识别 |
 | `src/sunfounder/sunfounder_llm/voice_actions.py` | Intent ID → 动作处理器；`ActionResult`；二次确认规则 |
-| `src/sunfounder/sunfounder_llm/unoq_car/car.py` | 运动/安全/灯光/云台/传感器的具体执行与状态保持 |
+| `src/sunfounder/sunfounder_llm/qcar_body/car.py` | 运动/安全/灯光/云台/传感器的具体执行与状态保持 |
 | `src/sunfounder/sunfounder_llm/voice_session.py` | 语音会话：识别、确认状态、执行、回执、TTS 与状态机 |
 | `src/sunfounder/sunfounder_llm/voice_io.py` | STT、Edge TTS、扬声器音量（当前 `HARDWARE_VOLUME = 8`） |
 | `src/sunfounder/sunfounder_llm/audio_setup.py` | 启动时/采集前配置声卡麦克风路由 |

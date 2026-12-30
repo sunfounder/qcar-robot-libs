@@ -31,7 +31,7 @@ bricks:
       variables:
         API_KEY: EDIT_API_KEY_IN_MAIN_PY
   - sunfounder:sunfounder_llm:
-      version: "1.1.0"
+      version: "1.2.0"
       variables:
         VOICE_API_KEY: ""
 ```
