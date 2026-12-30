@@ -60,11 +60,14 @@ class QCarDevice:
                 reply = self._call("ping", seq)
                 if int(float(reply)) == seq:
                     self.online = True
-                    self.estopped = False
                     self.last_error = ""
                     self._last_rx = time.monotonic()
                     if not self._write_mode(MODE_MANUAL):
+                        # A refused mode switch normally means the MCU is still
+                        # latched in E-STOP.  Do not clear the software latch here.
+                        self.estopped = True
                         return False
+                    self.estopped = False
                     return True
             except (BridgeError, TypeError, ValueError) as exc:
                 self.last_error = str(exc)
@@ -90,11 +93,18 @@ class QCarDevice:
 
     def _write_mode(self, mode: int) -> bool:
         try:
-            self._call("set_mode", int(mode))
-            return True
+            reply = self._call("set_mode", int(mode))
+            code = int(reply)
         except BridgeError as exc:
             self.record_error(exc)
             return False
+        except (TypeError, ValueError) as exc:
+            self.last_error = f"set_mode({int(mode)}) invalid reply: {exc}"
+            return False
+        if code != 0:
+            self.last_error = f"set_mode({int(mode)}) returned {code}"
+            return False
+        return True
 
     def on_telemetry(self, csv: object) -> None:
         """Registered with Bridge.provide("qcar_telemetry", ...)."""

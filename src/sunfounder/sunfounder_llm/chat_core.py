@@ -1,7 +1,7 @@
 """Pure helpers for the Cloud LLM demo (no App Lab imports).
 
 Keeping the text cleaning, provider selection and the busy/ready gate here
-means the demo logic can be unit tested on a PC.  main.py owns the real
+means the logic can be unit tested on a PC.  The Brick app runtime owns the
 CloudLLM instance, the WebUI adapter and the API-key wiring.
 """
 
@@ -42,7 +42,10 @@ def pick_provider(api_key: str, override: str = "") -> tuple[str, str]:
 # App Lab requires the CloudLLM brick's API_KEY variable to be non-empty at
 # start-up.  app.yaml carries this sentinel so the app can boot before the user
 # has entered a key; it is treated as "no key configured", never sent anywhere.
-PLACEHOLDER_API_KEYS = {"EDIT_API_KEY_IN_MAIN_PY"}
+PLACEHOLDER_API_KEYS = {
+    "EDIT_API_KEY_IN_CLOUD_LLM_BRICK",
+    "EDIT_API_KEY_IN_MAIN_PY",  # old host examples
+}
 
 
 def _usable_key(value: object) -> str:
@@ -51,7 +54,7 @@ def _usable_key(value: object) -> str:
 
 
 def choose_api_key(entry_key: object, env_key: object = "") -> str:
-    """A key written in main.py wins; otherwise fall back to the App Lab env."""
+    """A Brick default wins; otherwise fall back to the App Lab env."""
     return _usable_key(entry_key) or _usable_key(env_key)
 
 

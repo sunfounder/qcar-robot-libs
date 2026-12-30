@@ -3,8 +3,8 @@
 ## Overview
 
 `sunfounder:sunfounder_llm` packages the complete Qcar Cloud LLM demo as one
-App Lab Brick. Unlike the earlier core-only Brick, it includes both the Python
-runtime and the front-end assets, and starts its own Web UI on port `7000`.
+Python-only App Lab Brick. It includes both the Python runtime and the front-end
+assets, and starts its own Web UI on port `7000` inside the host App container.
 
 Included:
 
@@ -18,13 +18,15 @@ Included:
 - a small `app.run()` entry point that starts the WebUI and heartbeat loop
 
 The host App supplies the CloudLLM API key. The Qcar firmware is flashed separately
-from `firmware/qcar_llm/` at the repository root; a Brick cannot contain or flash an
-App Lab sketch, and the Brick release does not include it.
+from [`firmware/qcar_llm/`](https://github.com/sunfounder/qcar-robot-libs/tree/main/firmware/qcar_llm)
+in the repository; a Brick cannot contain or flash an App Lab sketch, and the brick
+release does not include it.
 
 ## Features
 
 - Web UI served by the Brick itself on `http://<board-ip>:7000/`
 - `requires_display: webview` makes App Lab open the interface automatically
+- declares `required_devices: [microphone, speaker]` for startup validation
 - host `main.py` can be only two lines
 - no local Brick copy is required in the host App
 - no API key is embedded in the Brick
@@ -36,10 +38,14 @@ App Lab sketch, and the Brick release does not include it.
   - `arduino:cloud_llm`
   - `sunfounder:sunfounder_llm`
 - A microphone and speaker for voice features.
+- The App Lab base image supplies `numpy` and PyAudio; they are not installed
+  by this Brick's `requirements.txt`.
 - Network access for CloudLLM, OpenAI speech-to-text and Edge TTS.
 - A user-owned API key configured in `arduino:cloud_llm`.
 
-## Host App
+## Code example and usage
+
+### Host App
 
 `app.yaml`:
 
@@ -47,10 +53,13 @@ App Lab sketch, and the Brick release does not include it.
 bricks:
   - arduino:cloud_llm:
       variables:
-        API_KEY: EDIT_API_KEY_IN_MAIN_PY
+        API_KEY: EDIT_API_KEY_IN_CLOUD_LLM_BRICK
   - sunfounder:sunfounder_llm:
       version: "1.2.0"
       variables:
+        API_PROVIDER: "auto"
+        API_MODEL: ""
+        API_BASE_URL: ""
         VOICE_API_KEY: ""
 ```
 
@@ -93,13 +102,14 @@ host instead of using `app.run()`.
 ## Configuration
 
 - The chat API key comes from `arduino:cloud_llm` (`API_KEY`).
+- `API_PROVIDER` defaults to `auto`; `API_MODEL` and `API_BASE_URL` are optional.
 - `VOICE_API_KEY` is optional and is used for OpenAI speech-to-text when the
   chat provider is not OpenAI. It is a secret Brick variable.
 - `API_KEY` is never sent to the browser.
 - Microphone audio is sent to OpenAI for transcription; chat text is sent to
   the configured CloudLLM provider; replies are sent to Edge TTS.
 
-## API
+## Methods
 
 `from sunfounder.sunfounder_llm.app import run` starts the bundled UI.
 

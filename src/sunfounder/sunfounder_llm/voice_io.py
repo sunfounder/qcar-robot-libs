@@ -353,6 +353,17 @@ class Speaker:
         self._device = None
         self._pa = None
 
+    def close(self) -> None:
+        """Release the cached PyAudio instance (best effort)."""
+        pa = self._pa
+        self._pa = None
+        self._device = None
+        if pa is not None:
+            try:
+                pa.terminate()
+            except Exception:  # noqa: BLE001
+                pass
+
     def say(self, text: str, voice: str) -> None:
         import edge_tts
         import miniaudio
@@ -414,11 +425,10 @@ class Speaker:
             print(f"[tts] mixer unavailable: {exc}", flush=True)
 
     def _pick_devices(self):
-        if self._device is not None:
-            return [self._device]
         # Prefer the direct hardware output (e.g. hw:0,1 on LineOut). The virtual
         # pipewire/default outputs can block on this board. Rotating profiles also
-        # change device indexes, so choose by device capabilities/name each run.
+        # change device indexes, so re-enumerate every time rather than pinning a
+        # cached index forever.
         ranked: list[tuple[int, int]] = []
         seen: set[int] = set()
         try:

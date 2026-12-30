@@ -117,14 +117,11 @@ class UnoQCar:
         with self._lock:
             try:
                 self.car.connect(timeout=0.6)
-                if getattr(self.car, "online", False):
-                    try:
-                        self.car.estop(False)
-                    except Exception as exc:  # noqa: BLE001
-                        self._log(f"[BODY] clear estop failed: {exc}")
+                online = bool(getattr(self.car, "online", False))
+                if online and getattr(self.car, "estopped", False):
+                    self._log("[BODY] MCU E-STOP is latched; clear it explicitly")
                 self._apply_front_guard_locked()
                 self._apply_active_led_locked()
-                online = bool(getattr(self.car, "online", False))
                 self._log(f"[BODY] Qcar MCU online: {online}")
                 return online
             except Exception as exc:  # noqa: BLE001
@@ -162,6 +159,7 @@ class UnoQCar:
         with self._lock:
             self._cancel_command_locked()
             self._sway = None
+            self._next_sway_at = self._now() + ALIVE_FIRST_DELAY_S
             self._safe_stop_locked()
 
     def pause_liveliness_wheels(self) -> None:
@@ -393,22 +391,28 @@ class UnoQCar:
             self._cancel_command_locked()
             self._sway = None
             self._safe_stop_locked()
-            self._last_refusal_reason = "estop"
             try:
-                self.car.estop(True)
-                online = True
+                ok = bool(self.car.estop(True))
             except Exception as exc:  # noqa: BLE001
                 self._log(f"[BODY] estop failed: {type(exc).__name__}: {exc}")
-                online = False
+                ok = False
+            if not ok:
+                self._last_refusal_reason = "estop failed"
+                self._log("[BODY] emergency stop failed")
+                return False
+            self._last_refusal_reason = "estop"
             self._log("[BODY] emergency stop engaged")
-            return online
+            return True
 
     def clear_emergency_stop(self) -> bool:
         with self._lock:
             try:
-                self.car.estop(False)
+                ok = bool(self.car.estop(False))
             except Exception as exc:  # noqa: BLE001
                 self._log(f"[BODY] clear estop failed: {type(exc).__name__}: {exc}")
+                return False
+            if not ok:
+                self._log("[BODY] clear emergency stop failed")
                 return False
             self._last_refusal_reason = ""
             self._log("[BODY] emergency stop cleared")
@@ -707,11 +711,23 @@ class UnoQCar:
 
             online = bool(getattr(self.car, "online", False))
             if not online:
+                if self._was_online:
+                    self._log("[BODY] link lost; cancelling active motion")
                 self._was_online = False
+                self._last_refusal_reason = "offline"
+                self._sway = None
+                if self._command is not None:
+                    self._cancel_command_locked()
                 return
 
             if not self._was_online:
                 self._was_online = True
+                # The MCU may have rebooted while the link was down.  Do not
+                # resume an old command; put the outputs in a known safe state
+                # and re-apply the obstacle guard before normal control.
+                self._safe_stop_locked()
+                if not self._apply_front_guard_locked():
+                    self._log("[BODY] front guard could not be re-applied")
                 self._apply_active_led_locked()
                 self._restore_head_locked(now)
                 self._log(f"[BODY] telemetry {self._telemetry_summary_locked()}")

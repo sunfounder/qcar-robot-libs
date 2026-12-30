@@ -45,7 +45,7 @@ class Motors:
             return False
 
         if self.device.online:
-            self._send_twist(target_v, target_w)
+            return self._send_twist(target_v, target_w)
         return True
 
     def move(self, angle: float, power: float, rotate: float = 0) -> bool:
@@ -98,10 +98,17 @@ class Motors:
 
         try:
             if self.device.online:
-                self.device._call("stop", "")
+                reply = self.device._call("stop", "")
+                code = int(reply)
+                if code != 0:
+                    self.device.last_error = f"stop returned {code}"
+                    return False
             return True
         except BridgeError as exc:
             self.device.record_error(exc)
+            return False
+        except (TypeError, ValueError) as exc:
+            self.device.last_error = f"stop invalid reply: {exc}"
             return False
 
     def reset_targets(self) -> None:
@@ -138,18 +145,36 @@ class Motors:
 
     def _send_twist(self, v: float, w: float) -> bool:
         try:
-            self.device._call("set_twist", int(round(v)), int(round(w)))
-            self._last_tx = time.monotonic()
-            return True
+            reply = self.device._call("set_twist", int(round(v)), int(round(w)))
+            code = int(reply)
         except BridgeError as exc:
             self.device.record_error(exc)
             return False
+        except (TypeError, ValueError) as exc:
+            self.device.last_error = f"set_twist invalid reply: {exc}"
+            return False
+        if code != 0:
+            self.device.last_error = f"set_twist returned {code}"
+            if code == -2:
+                self.device.estopped = True
+            return False
+        self._last_tx = time.monotonic()
+        return True
 
     def _send_wheel_pwm(self, left: int, right: int) -> bool:
         try:
-            self.device._call("set_wheel_pwm", int(left), int(right))
-            self._last_tx = time.monotonic()
-            return True
+            reply = self.device._call("set_wheel_pwm", int(left), int(right))
+            code = int(reply)
         except BridgeError as exc:
             self.device.record_error(exc)
             return False
+        except (TypeError, ValueError) as exc:
+            self.device.last_error = f"set_wheel_pwm invalid reply: {exc}"
+            return False
+        if code != 0:
+            self.device.last_error = f"set_wheel_pwm returned {code}"
+            if code == -2:
+                self.device.estopped = True
+            return False
+        self._last_tx = time.monotonic()
+        return True

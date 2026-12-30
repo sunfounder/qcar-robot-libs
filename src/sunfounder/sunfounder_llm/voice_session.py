@@ -130,10 +130,10 @@ class VoiceSession:
             self._pending_confirm = None
             self._body.stop_motion()
             self._body.set_state(IDLE)
-        if was_active:
-            self._send_state(
-                {"active": False, "state": IDLE, "message": "Voice mode stopped."}
-            )
+            if was_active:
+                self._send_state(
+                    {"active": False, "state": IDLE, "message": "Voice mode stopped."}
+                )
         return was_active
 
     def wait(self, timeout: float | None = None) -> bool:
@@ -153,7 +153,7 @@ class VoiceSession:
             self._state = state
             self._message = message
             self._body.set_state(state)
-        self._send_state({"active": True, "state": state, "message": message})
+            self._send_state({"active": True, "state": state, "message": message})
         return True
 
     def _finish_idle(self, message: str) -> None:
@@ -166,7 +166,7 @@ class VoiceSession:
             self._pending_confirm = None
             self._body.stop_motion()
             self._body.set_state(IDLE)
-        self._send_state({"active": False, "state": IDLE, "message": message})
+            self._send_state({"active": False, "state": IDLE, "message": message})
 
     def _finish_error(self, message: str) -> None:
         with self._lock:
@@ -178,8 +178,8 @@ class VoiceSession:
             self._pending_confirm = None
             self._body.stop_motion()
             self._body.set_state(ERROR)
-        self._send_reply(False, message)
-        self._send_state({"active": False, "state": ERROR, "message": message})
+            self._send_reply(False, message)
+            self._send_state({"active": False, "state": ERROR, "message": message})
 
     def _safe_speak(self, text: str, *, force: bool = False) -> None:
         if not (force or self._speak_enabled):
@@ -252,8 +252,8 @@ class VoiceSession:
     def _handle_chat(self, text: str) -> str | None:
         if not self._chat.ready:
             message = (
-                "My language model is not configured. Add an API key at the top of "
-                "main.py and restart."
+                "My language model is not configured. Set API_KEY in App Lab's "
+                "CloudLLM Brick Configuration and restart the app."
             )
             self._reply_and_speak(message, ok=False)
             return None

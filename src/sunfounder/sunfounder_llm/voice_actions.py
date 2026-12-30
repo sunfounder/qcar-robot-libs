@@ -225,8 +225,13 @@ class VoiceActions:
         return ActionResult("Stopped.", end=True)
 
     def _estop(self, slots: dict) -> ActionResult:
-        self._body.emergency_stop()
-        return ActionResult("Emergency stop engaged. Say clear emergency stop to release it.")
+        ok = bool(self._body.emergency_stop())
+        return ActionResult(
+            "Emergency stop engaged. Say clear emergency stop to release it."
+            if ok
+            else "I couldn't engage the emergency stop.",
+            ok=ok,
+        )
 
     def _clear_estop(self, slots: dict) -> ActionResult:
         ok = self._body.clear_emergency_stop()

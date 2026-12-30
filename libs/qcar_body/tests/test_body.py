@@ -50,14 +50,23 @@ class FakeCar:
         self.stops = 0
         self.leds_off_calls = 0
         self.estop_values = []
+        self.estop_result = True
+        self.guard_calls = []
 
     def connect(self, timeout=1.0):
         self.connect_calls += 1
         return True
 
     def estop(self, value):
-        self.estopped = bool(value)
         self.estop_values.append(bool(value))
+        if not self.estop_result:
+            return False
+        self.estopped = bool(value)
+        return True
+
+    def set_auto_guard(self, stop_mm, enabled):
+        self.guard_calls.append((stop_mm, bool(enabled)))
+        return True
 
     def update(self):
         return None
@@ -95,11 +104,35 @@ class UnoQCarTests(unittest.TestCase):
         self.clock.now = seconds
         self.body.tick()
 
-    def test_start_sets_idle_led_and_clears_estop(self) -> None:
+    def test_start_sets_idle_led_without_clearing_estop(self) -> None:
         self.assertEqual(self.body.state, IDLE)
         self.assertEqual(self.car.leds[-1], LED_COLORS[IDLE])
         self.assertGreaterEqual(self.car.connect_calls, 1)
-        self.assertEqual(self.car.estop_values, [False])
+        self.assertEqual(self.car.estop_values, [])
+        self.assertTrue(self.car.guard_calls)
+
+    def test_emergency_stop_failure_is_reported(self) -> None:
+        self.car.estop_result = False
+        self.assertFalse(self.body.emergency_stop())
+        self.assertEqual(self.body.last_refusal_reason, "estop failed")
+        self.assertTrue(any("emergency stop failed" in line for line in self.logs))
+        self.assertFalse(self.body.clear_emergency_stop())
+
+    def test_offline_link_loss_cancels_command_and_does_not_resume(self) -> None:
+        self.tick_at(0.0)
+        event = self.body.request_turn("left")
+        self.assertIsNotNone(event)
+        self.tick_at(0.1)
+        self.assertTrue(self.car.drives)
+        drives_before = len(self.car.drives)
+        self.car.online = False
+        self.tick_at(0.2)
+        self.assertTrue(event.is_set())
+        self.car.online = True
+        guard_before = len(self.car.guard_calls)
+        self.tick_at(0.3)
+        self.assertGreater(len(self.car.guard_calls), guard_before)
+        self.assertEqual(len(self.car.drives), drives_before)
 
     def test_state_colours(self) -> None:
         for state in (LISTENING, THINKING, SPEAKING, ERROR):

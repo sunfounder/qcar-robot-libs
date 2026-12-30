@@ -108,8 +108,8 @@ function applyState(state) {
     hideNotice();
   } else {
     chip.textContent = 'CloudLLM · not configured';
-    const fallback = 'CloudLLM is not configured. Put your API key at the top of ' +
-      'python/main.py (or in App Lab’s CloudLLM Brick Configuration), then restart the app.';
+    const fallback = 'CloudLLM is not configured. Set API_KEY in App Lab’s ' +
+      'CloudLLM Brick Configuration, then restart the app.';
     showNotice((state && state.error) || fallback);
   }
   if (state && state.max_chars) input.maxLength = Number(state.max_chars) || 600;

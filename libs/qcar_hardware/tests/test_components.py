@@ -113,6 +113,24 @@ class ComponentTests(unittest.TestCase):
         self.assertIs(self.car.pan_tilt.device, self.car.device)
         self.assertIs(self.car.safety.device, self.car.device)
 
+    def test_connect_does_not_clear_a_latched_estop(self):
+        self.bridge.responses["set_mode"] = -2
+        self.assertFalse(self.car.connect(timeout=0.2))
+        self.assertTrue(self.car.online)
+        self.assertTrue(self.car.estopped)
+
+    def test_estop_failure_is_reported(self):
+        self.bridge.responses["estop"] = 1
+        self.assertFalse(self.car.estop(True))
+        self.assertTrue(self.car.estopped)
+        self.assertIn("estop(1)", self.car.last_error)
+
+    def test_motion_rejected_by_firmware_estop(self):
+        self.bridge.responses["set_twist"] = -2
+        self.assertFalse(self.car.forward(50))
+        self.assertTrue(self.car.estopped)
+        self.assertIn("-2", self.car.last_error)
+
 
 if __name__ == "__main__":
     unittest.main()

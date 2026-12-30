@@ -91,10 +91,10 @@ class MicTestSession:
             self._stop.set()
             self._active = False
             self._message = "Microphone test stopped."
-        if was_active:
-            self._send_state(
-                {"active": False, "message": self._message, "ready": True}
-            )
+            if was_active:
+                self._send_state(
+                    {"active": False, "message": self._message, "ready": True}
+                )
         return was_active
 
     def wait(self, timeout: float | None = None) -> bool:
@@ -111,8 +111,8 @@ class MicTestSession:
                 return
             self._active = False
             self._message = message
-        self._send_state({"active": False, "message": message, "ready": True})
-        self._send_result({"ok": False, "error": message})
+            self._send_state({"active": False, "message": message, "ready": True})
+            self._send_result({"ok": False, "error": message})
 
     def _run(self) -> None:
         try:

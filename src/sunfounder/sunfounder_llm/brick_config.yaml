@@ -6,7 +6,10 @@ author: SunFounder
 author_handle: 4nana1
 brick_repo: https://github.com/sunfounder/qcar-robot-libs
 license: MIT
-category: miscellaneous
+category: ai
+required_devices:
+  - microphone
+  - speaker
 min_app_cli: 0.15.0
 supported_boards:
   - unoq
@@ -14,6 +17,15 @@ ports:
   - 7000
 requires_display: webview
 variables:
+  - name: API_PROVIDER
+    description: Chat provider (auto, openai, anthropic, google or custom).
+    default_value: "auto"
+  - name: API_MODEL
+    description: Optional model override for the selected chat provider.
+    default_value: ""
+  - name: API_BASE_URL
+    description: Optional OpenAI-compatible endpoint URL; selects custom when non-empty.
+    default_value: ""
   - name: VOICE_API_KEY
     description: Optional OpenAI API key used for speech-to-text when the chat provider is not OpenAI.
     default_value: ""

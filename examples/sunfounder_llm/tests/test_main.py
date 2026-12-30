@@ -203,9 +203,10 @@ class MainTests(unittest.TestCase):
             path = Path(tmp) / "main_under_test.py"
             path.write_text(source, encoding="utf-8")
             spec = importlib.util.spec_from_file_location(
-                "sunfounder_llm_app_under_test", path
+                "sunfounder.sunfounder_llm._app_under_test", path
             )
             module = importlib.util.module_from_spec(spec)
+            module.__package__ = "sunfounder.sunfounder_llm"
             spec.loader.exec_module(module)
         return module
 

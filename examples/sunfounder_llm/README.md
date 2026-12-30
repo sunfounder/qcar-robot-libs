@@ -30,10 +30,13 @@ src/sunfounder/sunfounder_llm/
 bricks:
   - arduino:cloud_llm:
       variables:
-        API_KEY: EDIT_API_KEY_IN_MAIN_PY
+        API_KEY: EDIT_API_KEY_IN_CLOUD_LLM_BRICK
   - sunfounder:sunfounder_llm:
       version: "1.2.0"
       variables:
+        API_PROVIDER: "auto"
+        API_MODEL: ""
+        API_BASE_URL: ""
         VOICE_API_KEY: ""
 ```
 

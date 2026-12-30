@@ -38,13 +38,17 @@ API_BASE_URL = ""
 # API_KEY when it is an OpenAI key (auto-selected). The host App can set the
 # optional Brick variable VOICE_API_KEY when the chat provider is not OpenAI.
 VOICE_API_KEY = ""
+# Optional environment overrides, exposed as Brick variables.
+API_PROVIDER = os.environ.get("API_PROVIDER", API_PROVIDER).strip() or "auto"
+API_MODEL = os.environ.get("API_MODEL", API_MODEL).strip()
+API_BASE_URL = os.environ.get("API_BASE_URL", API_BASE_URL).strip()
 # ============================================================================
 
 from arduino.app_bricks.cloud_llm import CloudLLM, CloudModel
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_utils import App, Bridge
 
-from sunfounder.sunfounder_llm.chat_core import (
+from .chat_core import (
     MAX_CHARS,
     ChatBusy,
     ChatService,
@@ -55,12 +59,12 @@ from sunfounder.sunfounder_llm.chat_core import (
     clean_text,
     model_id_for_provider,
 )
-from sunfounder.sunfounder_llm.qcar_hardware import QCar
-from sunfounder.sunfounder_llm.audio_setup import ensure_capture_route
-from sunfounder.sunfounder_llm.mic_test import MicTestSession
-from sunfounder.sunfounder_llm.qcar_body import IDLE, UnoQCar
-from sunfounder.sunfounder_llm.voice_io import Speaker, capture as capture_microphone, transcribe
-from sunfounder.sunfounder_llm.voice_session import VoiceSession
+from .qcar_hardware import QCar
+from .audio_setup import ensure_capture_route
+from .mic_test import MicTestSession
+from .qcar_body import IDLE, UnoQCar
+from .voice_io import Speaker, capture as capture_microphone, transcribe
+from .voice_session import VoiceSession
 
 SYSTEM_PROMPT = (
     "You are Qcar, a small friendly robot car made with Arduino. "
@@ -166,6 +170,9 @@ ensure_capture_route()
 speaker_lock = threading.Lock()
 tts_state_lock = threading.Lock()
 tts_active_count = 0
+# One admission lock for all interactive modes (chat / voice / microphone test).
+session_lock = threading.Lock()
+chat_inflight = False
 
 
 def tts_is_busy() -> bool:
@@ -332,35 +339,33 @@ def send_voice_state(client=None) -> None:
 
 # --------------------------------------------------------------------- handlers
 def on_chat(client=None, data=None) -> None:
-    data = data or {}
+    global chat_inflight
+    data = data if isinstance(data, dict) else {}
     # ``rc`` marks this project's page; stale tabs of other apps are ignored.
     if not data.get("rc"):
         return
     seq = data.get("seq")
-    if voice.active:
+    with session_lock:
+        if voice.busy:
+            busy_error = "Voice mode is active. End voice mode before typing."
+        elif mic_test.busy:
+            busy_error = "Microphone test is active. Stop it before typing."
+        elif chat_inflight or service.busy:
+            busy_error = "I am still answering the previous message. Please wait."
+        else:
+            busy_error = ""
+            chat_inflight = True
+    if busy_error:
         ui.send_message(
             "chat_reply",
-            {
-                "ok": False,
-                "seq": seq,
-                "error": "Voice mode is active. End voice mode before typing.",
-            },
-            client,
-        )
-        return
-    if mic_test.active:
-        ui.send_message(
-            "chat_reply",
-            {
-                "ok": False,
-                "seq": seq,
-                "error": "Microphone test is active. Stop it before typing.",
-            },
+            {"ok": False, "seq": seq, "error": busy_error},
             client,
         )
         return
     text = clean_text(data.get("text"))
     if not text:
+        with session_lock:
+            chat_inflight = False
         ui.send_message(
             "chat_reply",
             {"ok": False, "seq": seq, "error": "Please type a message first."},
@@ -399,6 +404,9 @@ def on_chat(client=None, data=None) -> None:
             client,
         )
         return
+    finally:
+        with session_lock:
+            chat_inflight = False
     if not answer:
         answer = "I do not have an answer for that."
     ui.send_message(
@@ -421,7 +429,8 @@ def on_chat(client=None, data=None) -> None:
 
 
 def on_clear_chat(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
     try:
         service.clear()
@@ -437,101 +446,89 @@ def on_clear_chat(client=None, data=None) -> None:
 
 
 def on_get_chat_state(client=None, data=None) -> None:
+    data = data if isinstance(data, dict) else {}
     send_chat_state(client)
 
 
 def on_voice_start(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
-    if mic_test.busy:
+    error = ""
+    with session_lock:
+        if mic_test.busy:
+            error = "Finish the microphone test before starting voice mode."
+        elif chat_inflight or service.busy:
+            error = "Wait for the current chat reply before starting voice mode."
+        elif tts_is_busy():
+            error = "Audio is still playing. Wait for it to finish before starting voice mode."
+        else:
+            ok, message = voice.start()
+            if not ok:
+                error = message or "Could not start voice mode."
+    if error:
         ui.send_message(
             "voice_reply",
-            {"ok": False, "text": "Finish the microphone test before starting voice mode."},
+            {"ok": False, "text": error},
             client,
         )
-        return
-    if tts_is_busy():
-        ui.send_message(
-            "voice_reply",
-            {"ok": False, "text": "Audio is still playing. Wait for it to finish before starting voice mode."},
-            client,
-        )
-        return
-    ok, message = voice.start()
-    if not ok:
-        ui.send_message(
-            "voice_reply",
-            {"ok": False, "text": message or "Could not start voice mode."},
-            client,
-        )
-        print(f"[VOICE] start refused: {message}", flush=True)
+        print(f"[VOICE] start refused: {error}", flush=True)
 
 
 def on_voice_stop(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
     voice.stop()
 
 
 def on_mic_test_start(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
-    if voice.busy:
+    error = ""
+    with session_lock:
+        if voice.busy:
+            error = "Finish the voice session before testing the microphone."
+        elif chat_inflight or service.busy:
+            error = "Wait for the current chat reply before testing the microphone."
+        elif tts_is_busy():
+            error = "Audio is still playing. Wait for it to finish before testing the microphone."
+        else:
+            ok, message = mic_test.start()
+            if not ok:
+                error = message or "Could not start the microphone test."
+    if error:
         ui.send_message(
             "mic_test_result",
-            {"ok": False, "error": "Finish the voice session before testing the microphone."},
+            {"ok": False, "error": error},
             client,
         )
-        return
-    if service.busy:
-        ui.send_message(
-            "mic_test_result",
-            {"ok": False, "error": "Wait for the current chat reply before testing the microphone."},
-            client,
-        )
-        return
-    if tts_is_busy():
-        ui.send_message(
-            "mic_test_result",
-            {"ok": False, "error": "Audio is still playing. Wait for it to finish before testing the microphone."},
-            client,
-        )
-        return
-    ok, message = mic_test.start()
-    if not ok:
-        ui.send_message(
-            "mic_test_result",
-            {"ok": False, "error": message or "Could not start the microphone test."},
-            client,
-        )
-        print(f"[MIC TEST] start refused: {message}", flush=True)
+        print(f"[MIC TEST] start refused: {error}", flush=True)
 
 
 def on_get_mic_test_state(client=None, data=None) -> None:
+    data = data if isinstance(data, dict) else {}
     ui.send_message("mic_test_state", mic_test.snapshot(), client)
 
 
 def on_speak_test(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
-    if voice.busy or mic_test.busy:
+    error = ""
+    with session_lock:
+        if voice.busy or mic_test.busy:
+            error = "Stop voice mode / the microphone test before testing the speaker."
+        elif chat_inflight or service.busy:
+            error = "Wait for the current chat reply to finish."
+        elif tts_is_busy():
+            error = "Audio is already playing. Wait for it to finish."
+
+    if error:
         ui.send_message(
             "speak_test_result",
-            {"ok": False, "error": "Stop voice mode / the microphone test before testing the speaker."},
-            client,
-        )
-        return
-    if service.busy:
-        ui.send_message(
-            "speak_test_result",
-            {"ok": False, "error": "Wait for the current chat reply to finish."},
-            client,
-        )
-        return
-    if tts_is_busy():
-        ui.send_message(
-            "speak_test_result",
-            {"ok": False, "error": "Audio is already playing. Wait for it to finish."},
+            {"ok": False, "error": error},
             client,
         )
         return
@@ -550,13 +547,15 @@ def on_speak_test(client=None, data=None) -> None:
 
 
 def on_robot_stop(client=None, data=None) -> None:
-    if not (data or {}).get("rc"):
+    data = data if isinstance(data, dict) else {}
+    if not data.get("rc"):
         return
-    was_active = voice.active
-    voice.stop()
-    mic_test.stop()
-    body.stop_motion()
-    body.set_state(IDLE)
+    with session_lock:
+        was_active = voice.active
+        voice.stop()
+        mic_test.stop()
+        body.stop_motion()
+        body.set_state(IDLE)
     if not was_active:
         # The session was already idle; still tell every page that the robot stopped.
         ui.send_message(
@@ -566,6 +565,7 @@ def on_robot_stop(client=None, data=None) -> None:
 
 
 def on_get_voice_state(client=None, data=None) -> None:
+    data = data if isinstance(data, dict) else {}
     send_voice_state(client)
 
 
@@ -597,6 +597,11 @@ def _shutdown() -> None:
         pass
     try:
         body.shutdown()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        with speaker_lock:
+            speaker.close()
     except Exception:  # noqa: BLE001
         pass
 

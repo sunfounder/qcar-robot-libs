@@ -1,2 +1,5 @@
 edge-tts>=7.3.1,<8
 miniaudio>=1.61,<2
+# PyAudio and numpy are provided by the App Lab base image. Do not list
+# PyAudio here: pyaudio 0.2.14 needs a compiler that the Brick build image
+# does not include and the install would fail.
