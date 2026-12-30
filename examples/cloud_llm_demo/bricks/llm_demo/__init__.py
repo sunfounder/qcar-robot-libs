@@ -5,7 +5,7 @@ Demo. The host App keeps its Web UI assets, ``main.py`` wiring and Qcar
 ``sketch/``; it imports these components from this Brick.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 from .audio_setup import card_index, ensure_capture_route
 from .chat_core import (

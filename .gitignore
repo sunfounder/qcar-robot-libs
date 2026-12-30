@@ -12,3 +12,10 @@ dist/
 .coverage
 htmlcov/
 .DS_Store
+# Local credentials and release artifacts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+dist/

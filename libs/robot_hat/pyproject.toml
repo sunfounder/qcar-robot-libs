@@ -14,7 +14,7 @@ authors = [
 keywords = ["qcar", "arduino", "unoq", "robot"]
 
 [project.urls]
-Repository = "https://github.com/your-account/qcar-robot-libs"
+Repository = "https://github.com/4nana1/qcar-robot-libs"
 
 [tool.setuptools.packages.find]
 include = ["robot_hat*"]

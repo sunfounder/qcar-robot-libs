@@ -1,0 +1,12 @@
+id: qcar:llm_demo
+version: 1.0.0
+name: Qcar Cloud LLM Demo
+description: Voice, chat and robot-control core for the Qcar Cloud LLM Demo.
+author: 4nana1
+author_handle: 4nana1
+brick_repo: https://github.com/4nana1/qcar-robot-libs
+license: MIT
+category: miscellaneous
+min_app_cli: 0.15.0
+supported_boards:
+  - unoq
