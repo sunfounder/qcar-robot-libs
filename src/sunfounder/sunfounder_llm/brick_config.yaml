@@ -3,7 +3,7 @@ version: 1.1.0
 name: SunFounder LLM
 description: Voice and text LLM assistant for Qcar with its own Web UI.
 author: SunFounder
-author_handle: cavonlee
+author_handle: 4nana1
 brick_repo: https://github.com/sunfounder/qcar-robot-libs
 license: MIT
 category: miscellaneous
