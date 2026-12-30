@@ -1,0 +1,76 @@
+# SunFounder LLM (Brick example)
+
+This is the minimal host App for the **`sunfounder:sunfounder_llm`** Brick.
+
+The Brick owns the voice/chat/robot runtime **and the Web UI assets**. The host
+App only supplies the Qcar `sketch/` and the API key configuration.
+
+```text
+examples/sunfounder_llm/
+├── app.yaml                     # cloud_llm + sunfounder:sunfounder_llm
+├── python/main.py               # imports the Brick and starts its run()
+├── sketch/                      # Qcar MCU firmware
+├── tests/                       # 81 host/core tests
+├── VOICE_ACTIONS_CN.md          # voice-command reference (Chinese)
+└── README.md
+```
+
+The Brick source is:
+
+```text
+src/sunfounder/sunfounder_llm/
+```
+
+## Host contract
+
+`app.yaml`:
+
+```yaml
+bricks:
+  - arduino:cloud_llm:
+      variables:
+        API_KEY: EDIT_API_KEY_IN_MAIN_PY
+  - sunfounder:sunfounder_llm:
+      version: "1.1.0"
+      variables:
+        VOICE_API_KEY: ""
+```
+
+`python/main.py`:
+
+```python
+from sunfounder.sunfounder_llm.app import run
+
+run()
+```
+
+The host App does not need `assets/` or a local Brick copy.
+
+## Run
+
+1. Install the `sunfounder:sunfounder_llm` Brick on the board (or use the
+   Community Bricks catalog when published).
+2. Copy/import this folder as an App Lab App. Its `sketch/` is flashed with
+   the App.
+3. Put your API key in the App Lab **CloudLLM** Brick Configuration.
+4. Start the App. The Brick starts its own WebUI and opens at:
+
+```text
+http://<board-ip>:7000/
+```
+
+The Brick manifest declares port `7000` and `requires_display: webview`.
+
+The board needs internet access for CloudLLM, OpenAI speech-to-text and Edge
+TTS.
+
+## Tests
+
+From the repository root:
+
+```bash
+python -m unittest discover -s examples/sunfounder_llm/tests
+```
+
+The tests import the Brick from `src/sunfounder/sunfounder_llm`; there is no
+local Brick copy in the example.

@@ -1,0 +1,20 @@
+id: sunfounder:sunfounder_llm
+version: 1.1.0
+name: SunFounder LLM
+description: Voice and text LLM assistant for Qcar with its own Web UI.
+author: SunFounder
+author_handle: cavonlee
+brick_repo: https://github.com/sunfounder/qcar-robot-libs
+license: MIT
+category: miscellaneous
+min_app_cli: 0.15.0
+supported_boards:
+  - unoq
+ports:
+  - 7000
+requires_display: webview
+variables:
+  - name: VOICE_API_KEY
+    description: Optional OpenAI API key used for speech-to-text when the chat provider is not OpenAI.
+    default_value: ""
+    secret: true

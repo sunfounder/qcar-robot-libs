@@ -6,4 +6,4 @@
 
 The small scripts require the Arduino App Lab Python environment and the appropriate
 hardware. They do not run on a normal desktop Python installation. For the complete
-App Lab example, see [`../examples/cloud_llm_demo/`](../examples/cloud_llm_demo/README.md).
+App Lab example, see [`../examples/sunfounder_llm/`](../examples/sunfounder_llm/README.md).

@@ -1,0 +1,127 @@
+# SunFounder LLM Brick
+
+## Overview
+
+`sunfounder:sunfounder_llm` packages the complete Qcar Cloud LLM demo as one
+App Lab Brick. Unlike the earlier core-only Brick, it includes both the Python
+runtime and the front-end assets, and starts its own Web UI on port `7000`.
+
+Included:
+
+- CloudLLM chat service and provider/key selection
+- microphone capture, OpenAI speech-to-text and Edge TTS
+- local voice-intent parsing and deterministic robot actions
+- the listening/thinking/speaking conversation session
+- microphone diagnostic
+- the compiled front end under `static/`
+- vendored `robot_hat` and `unoq_car` libraries
+- a small `app.run()` entry point that starts the WebUI and heartbeat loop
+
+The host App still supplies the Qcar `sketch/` and the API key. A Brick cannot
+contain or flash an App Lab sketch.
+
+## Features
+
+- Web UI served by the Brick itself on `http://<board-ip>:7000/`
+- `requires_display: webview` makes App Lab open the interface automatically
+- host `main.py` can be only two lines
+- no local Brick copy is required in the host App
+- no API key is embedded in the Brick
+
+## Prerequisites
+
+- Arduino UNO Q with a Qcar-compatible robot and its Qcar firmware/sketch.
+- App Lab with:
+  - `arduino:cloud_llm`
+  - `sunfounder:sunfounder_llm`
+- A microphone and speaker for voice features.
+- Network access for CloudLLM, OpenAI speech-to-text and Edge TTS.
+- A user-owned API key configured in `arduino:cloud_llm`.
+
+## Host App
+
+`app.yaml`:
+
+```yaml
+bricks:
+  - arduino:cloud_llm:
+      variables:
+        API_KEY: EDIT_API_KEY_IN_MAIN_PY
+  - sunfounder:sunfounder_llm:
+      version: "1.1.0"
+      variables:
+        VOICE_API_KEY: ""
+```
+
+`python/main.py`:
+
+```python
+from sunfounder.sunfounder_llm.app import run
+
+run()
+```
+
+The host App still needs `sketch/`:
+
+```text
+my-app/
+├── app.yaml
+├── python/main.py
+└── sketch/
+    ├── sketch.ino
+    └── sketch.yaml
+```
+
+The reference host is `examples/sunfounder_llm/`.
+
+## Web UI and assets
+
+The files served at port `7000` are inside this Brick:
+
+```text
+static/
+├── index.html
+├── app.js
+├── style.css
+└── libs/
+```
+
+The host App does **not** need an `assets/` folder. The Brick constructs the
+App Lab `WebUI` with its own `static/` directory and exposes port `7000`.
+If you prefer your own front end, import the core classes and build a custom
+host instead of using `app.run()`.
+
+## Configuration
+
+- The chat API key comes from `arduino:cloud_llm` (`API_KEY`).
+- `VOICE_API_KEY` is optional and is used for OpenAI speech-to-text when the
+  chat provider is not OpenAI. It is a secret Brick variable.
+- `API_KEY` is never sent to the browser.
+- Microphone audio is sent to OpenAI for transcription; chat text is sent to
+  the configured CloudLLM provider; replies are sent to Edge TTS.
+
+## API
+
+`from sunfounder.sunfounder_llm.app import run` starts the bundled UI.
+
+For custom host code use the core API:
+
+```python
+from sunfounder.sunfounder_llm import ChatService, VoiceSession, MicTestSession
+from sunfounder.sunfounder_llm import QCar, UnoQCar
+```
+
+See [`docs/API.md`](../../../docs/API.md) in the repository for details.
+
+## Errors
+
+- `ChatUnavailable`: no usable API key/LLM provider configuration.
+- `ChatBusy`: a chat request is already running.
+- `NoSpeech` / `NoAudio` / `VoiceCancelled`: microphone/transcription outcomes.
+- Robot calls fail or report MCU offline when the host App's Qcar sketch is not
+  running or the board is disconnected.
+
+## License
+
+MIT. The vendored `robot_hat` and `unoq_car` libraries are part of this
+repository under the same license.

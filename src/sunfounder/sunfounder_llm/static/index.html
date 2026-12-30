@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunFounder LLM · Qcar Voice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">✨</span>
+      <div>
+        <h1>SunFounder LLM</h1>
+        <p>English voice + text conversation · Arduino App Lab</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="modelChip" class="pill">CloudLLM</span>
+      <div class="conn">
+        <span id="connDot" class="dot"></span>
+        <span id="connText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice hidden">
+      <span class="notice-icon">!</span>
+      <span id="noticeText"></span>
+    </div>
+
+    <section class="card chat-card">
+      <div class="chat-top">
+        <div>
+          <span class="label">CONVERSATION</span>
+          <p class="sub">Use Test mic to check English recognition, then Start voice and say “turn left”, “turn right” or “stop”.</p>
+        </div>
+        <button id="clearBtn" class="btn ghost small" type="button" disabled>Clear chat</button>
+      </div>
+
+      <div class="voice-bar">
+        <div class="voice-actions">
+          <button id="micTestBtn" class="btn ghost small" type="button" disabled
+                  title="Record the robot microphone and show the English transcript only; no robot motion.">Test mic</button>
+          <button id="speakTestBtn" class="btn ghost small" type="button" disabled
+                  title="Play a short cloud TTS sample through the robot speaker.">Test speaker</button>
+          <button id="voiceStartBtn" class="btn primary small" type="button" disabled>Start voice</button>
+          <button id="stopBtn" class="btn danger small" type="button" disabled>STOP</button>
+        </div>
+        <div class="voice-status">
+          <span id="robotStateDot" class="state-dot idle"></span>
+          <span id="robotStateText" aria-live="polite">Idle</span>
+          <span id="micTestStatus" class="mic-test-status"></span>
+          <span id="voiceHint" class="voice-hint"></span>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" maxlength="600"
+                  placeholder="Type a message in English…" disabled></textarea>
+        <button id="sendBtn" class="btn primary" type="submit" disabled>Send</button>
+      </form>
+
+      <p class="hint">Set your API key in App Lab's CloudLLM Brick Configuration. The key is never sent to this page. Voice uses the board microphone; LED colours show Idle, Listening, Thinking and Speaking. <strong>Test mic</strong> only records and transcribes English — it never calls the LLM or moves the robot. <strong>Test speaker</strong> plays a short cloud TTS sample; typed chat replies are also spoken aloud.</p>
+    </section>
+
+    <p class="foot">SunFounder LLM · CloudLLM + Qcar body · Arduino App Lab · voice answers spoken with Edge TTS</p>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

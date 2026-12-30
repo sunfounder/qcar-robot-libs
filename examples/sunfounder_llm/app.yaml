@@ -1,0 +1,14 @@
+name: SunFounder LLM
+icon: ✨
+description: The SunFounder LLM Brick demo with a Brick-owned Web UI and Qcar motion
+bricks:
+  - arduino:cloud_llm:
+      variables:
+        # App Lab requires API_KEY to be non-empty before the App can start.
+        # This sentinel is treated as "no key" by the Brick. Replace it with
+        # your real key in the CloudLLM Brick Configuration.
+        API_KEY: EDIT_API_KEY_IN_MAIN_PY
+  - sunfounder:sunfounder_llm:
+      version: "1.1.0"
+      variables:
+        VOICE_API_KEY: ""

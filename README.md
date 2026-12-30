@@ -4,8 +4,8 @@ Reusable Python libraries extracted from the **Qcar Cloud LLM Demo** and shaped 
 layering used by SunFounder's PiCar-X (`robot_hat` / `vilib` / product-level library).
 
 The repository contains three importable packages under `libs/`, the Registry-ready
-`sunfounder:llm_demo` Brick under `src/`, and complete App Lab application projects under
-`examples/`, including the full LLM application at `examples/cloud_llm_demo/`.
+`sunfounder:sunfounder_llm` Brick under `src/`, and complete App Lab application projects under
+`examples/`, including the SunFounder LLM host App at `examples/sunfounder_llm/`.
 The project is MIT licensed.
 
 ## Packages and application
@@ -15,8 +15,8 @@ The project is MIT licensed.
 | `libs/robot_hat/` | `robot_hat` | `qcar-robot-hat` | Hardware API over Arduino App Lab `Bridge`: connection, telemetry, motor/PWM, servo, LED, sensors and E-STOP |
 | `libs/vilib/` | `vilib` | `qcar-vilib` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
 | `libs/unoq_car/` | `unoq_car` | `qcar-unoq-car` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
-| `examples/cloud_llm_demo/` | App Lab app | — | Complete Qcar voice + text LLM application, migrated to the libraries |
-| `src/sunfounder/llm_demo/` | `sunfounder.llm_demo` | Brick | Brick Registry source for the LLM Demo core |
+| `examples/sunfounder_llm/` | App Lab app | — | Minimal host App for the SunFounder LLM Brick; supplies the Qcar sketch |
+| `src/sunfounder/sunfounder_llm/` | `sunfounder.sunfounder_llm` | Brick | SunFounder LLM Brick with its own Web UI, voice/chat/robot runtime and static assets |
 
 `unoq_car` depends on `robot_hat`. `vilib` is independent and optional.
 
@@ -27,7 +27,7 @@ unoq_car        high-level robot API   (like picarx for PiCar-X)
 
 vilib           camera / future vision (like vilib for PiCar-X)
 
-cloud_llm_demo  full App Lab app      (voice, LLM, STT/TTS, web UI)
+sunfounder_llm   full Brick + host     (voice, LLM, STT/TTS, Brick-owned web UI)
 ```
 
 ## Repository layout
@@ -71,19 +71,20 @@ qcar-robot-libs/
 │   │   └── tests/
 ├── src/
 │   └── sunfounder/
-│       └── llm_demo/            # Brick Registry source (id sunfounder:llm_demo)
+│       └── sunfounder_llm/      # Brick Registry source (id sunfounder:sunfounder_llm)
 │           ├── brick_config.yaml
 │           ├── __init__.py
 │           ├── README.md
 │           ├── requirements.txt
+│           ├── app.py           # Brick-owned WebUI/heartbeat runtime
+│           ├── static/          # HTML/CSS/JS front end inside the Brick
 │           └── ...
 ├── examples/
-│   └── cloud_llm_demo/          # complete App Lab LLM app
+│   └── sunfounder_llm/          # minimal host App
 │       ├── app.yaml
-│       ├── bricks/llm_demo/     # local copy of the same Brick
-│       ├── python/main.py       # host WebUI wiring
-│       ├── assets/
-│       └── sketch/
+│       ├── python/main.py       # imports Brick run()
+│       ├── sketch/              # Qcar MCU firmware
+│       └── tests/
 ├── snippets/                    # plain Python usage snippets (not registry examples)
 ├── docs/
 │   └── API.md
@@ -167,26 +168,29 @@ jpeg = vision.latest_jpeg()
 vision.stop()
 ```
 
-## LLM example
+## SunFounder LLM Brick
 
-`examples/cloud_llm_demo/` is the full Qcar Cloud LLM Demo migrated to the libraries. It is a
-ready-to-import App Lab application and includes the Qcar `sketch/`, web assets, tests and a
-thin host `python/main.py`. The reusable voice/chat/robot core is packaged as the local
-`bricks/llm_demo/` Brick, which vendors `robot_hat`, `unoq_car` and the voice modules so the
-example can run without publishing packages to PyPI.
+`src/sunfounder/sunfounder_llm/` is the complete Brick, version 1.1.0. It contains the
+voice/chat/robot runtime **and** the Web UI assets in `static/`. The Brick starts its own
+App Lab `WebUI` on port 7000 and declares `requires_display: webview`.
 
-See [`examples/cloud_llm_demo/README.md`](examples/cloud_llm_demo/README.md) for API key setup and
-run instructions. The API key in the example is blank; configure it in App Lab's CloudLLM
-Brick or in the example's `python/main.py`.
+The host App at `examples/sunfounder_llm/` is intentionally minimal:
 
-The same core is prepared for the Arduino Brick Registry under
-[`src/sunfounder/llm_demo/`](src/sunfounder/llm_demo/README.md), with id `sunfounder:llm_demo`.
-`docs/API.md` documents its API, and `.github/workflows/release.yml` is the official
-Brick Registry release workflow. When installed from the Registry, the Brick is
-imported as `sunfounder.llm_demo`; the local example imports its copy as `llm_demo`.
-After changing shared Brick code in `src/sunfounder/llm_demo/`, run
-`python tools/sync_llm_demo_brick.py` to update the example copy. The two
-`brick_config.yaml` files and READMEs are intentionally kept different.
+```python
+from sunfounder.sunfounder_llm.app import run
+
+run()
+```
+
+The host App still supplies the Qcar `sketch/` and the CloudLLM API key; it no longer
+contains `assets/`, WebUI handlers or a local Brick copy. See
+[`examples/sunfounder_llm/README.md`](examples/sunfounder_llm/README.md) and
+[`src/sunfounder/sunfounder_llm/README.md`](src/sunfounder/sunfounder_llm/README.md).
+
+The Registry metadata is in
+[`src/sunfounder/sunfounder_llm/brick_config.yaml`](src/sunfounder/sunfounder_llm/brick_config.yaml).
+`docs/API.md` documents the API and `.github/workflows/release.yml` is the official
+Brick Registry release workflow.
 
 ## Tests
 
@@ -197,7 +201,7 @@ tests use fake App Lab modules and hardware:
 python -m unittest discover -s libs/robot_hat/tests
 python -m unittest discover -s libs/vilib/tests
 python -m unittest discover -s libs/unoq_car/tests
-python -m unittest discover -s examples/cloud_llm_demo/tests
+python -m unittest discover -s examples/sunfounder_llm/tests
 ```
 
 ## Layer notes
@@ -218,11 +222,12 @@ python -m unittest discover -s examples/cloud_llm_demo/tests
   - `RobotBody` remains an alias of `UnoQCar`.
 - `vilib` is a new minimal camera wrapper. The LLM demo has no camera/vision code;
   detection, face/QR recognition and model integration are future additions.
-- `examples/cloud_llm_demo/bricks/llm_demo/` is the reusable Brick: it contains the voice
-  modules, intent/action layer, conversation session, microphone diagnostic, `robot_hat` and
-  `unoq_car`. The host App keeps `app.yaml`, `assets/`, `python/main.py` and `sketch/`.
-- CloudLLM setup, Web UI wiring and WebSocket message handlers remain application-level code
-  in `examples/cloud_llm_demo/python/main.py`.
+- `src/sunfounder/sunfounder_llm/` is the Brick: it contains the voice modules, intent/action
+  layer, conversation session, microphone diagnostic, `robot_hat`, `unoq_car`, the WebUI
+  runtime in `app.py` and the static front end in `static/`.
+- The host App keeps only `app.yaml`, `python/main.py` (calls `app.run()`) and `sketch/`.
+- CloudLLM setup, Web UI wiring and WebSocket message handlers run from the Brick's
+  `app.py`; the host does not duplicate them.
 - The original app's `python/qcar`, `python/robot_body.py` and voice modules were replaced by
   imports from the vendored Brick and libraries.
 
@@ -235,5 +240,5 @@ python -m unittest discover -s examples/cloud_llm_demo/tests
   do not install both in the same Python environment unless intentional. Distribution names
   are prefixed with `qcar-` to reduce PyPI collisions.
 - For the Brick Registry, the GitHub repository must be public, the release tag must equal
-  the `version` in `src/sunfounder/llm_demo/brick_config.yaml`, and the release workflow must run
+  the `version` in `src/sunfounder/sunfounder_llm/brick_config.yaml`, and the release workflow must run
   successfully before submitting the Brick.
