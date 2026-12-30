@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sync the shared LLM Brick code from the Registry source into the example.
 
-The Registry copy in ``src/qcar/llm_demo`` is the source of truth for the Brick
+The Registry copy in ``src/sunfounder/llm_demo`` is the source of truth for the Brick
 code. Its local manifest and README are Registry-specific, while the example
 needs an un-namespaced custom Brick. This script copies the shared code and
 dependencies only; both manifests and README files stay as they are.
@@ -13,7 +13,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SOURCE = REPO / "src" / "qcar" / "llm_demo"
+SOURCE = REPO / "src" / "sunfounder" / "llm_demo"
 DESTINATION = REPO / "examples" / "cloud_llm_demo" / "bricks" / "llm_demo"
 
 # These files are intentionally different in the local custom Brick.

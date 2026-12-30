@@ -4,7 +4,7 @@ Reusable Python libraries extracted from the **Qcar Cloud LLM Demo** and shaped 
 layering used by SunFounder's PiCar-X (`robot_hat` / `vilib` / product-level library).
 
 The repository contains three importable packages under `libs/`, the Registry-ready
-`qcar:llm_demo` Brick under `src/`, and complete App Lab application projects under
+`sunfounder:llm_demo` Brick under `src/`, and complete App Lab application projects under
 `examples/`, including the full LLM application at `examples/cloud_llm_demo/`.
 The project is MIT licensed.
 
@@ -16,7 +16,7 @@ The project is MIT licensed.
 | `libs/vilib/` | `vilib` | `qcar-vilib` | Colour CSI camera wrapper (`Vision`); detection/model features are future work |
 | `libs/unoq_car/` | `unoq_car` | `qcar-unoq-car` | High-level robot body: bounded motion, safety, LED/gimbal helpers and expressive states |
 | `examples/cloud_llm_demo/` | App Lab app | — | Complete Qcar voice + text LLM application, migrated to the libraries |
-| `src/qcar/llm_demo/` | `qcar.llm_demo` | Brick | Brick Registry source for the LLM Demo core |
+| `src/sunfounder/llm_demo/` | `sunfounder.llm_demo` | Brick | Brick Registry source for the LLM Demo core |
 
 `unoq_car` depends on `robot_hat`. `vilib` is independent and optional.
 
@@ -70,8 +70,8 @@ qcar-robot-libs/
 │   │   │   └── safety.py
 │   │   └── tests/
 ├── src/
-│   └── qcar/
-│       └── llm_demo/            # Brick Registry source (id qcar:llm_demo)
+│   └── sunfounder/
+│       └── llm_demo/            # Brick Registry source (id sunfounder:llm_demo)
 │           ├── brick_config.yaml
 │           ├── __init__.py
 │           ├── README.md
@@ -180,11 +180,11 @@ run instructions. The API key in the example is blank; configure it in App Lab's
 Brick or in the example's `python/main.py`.
 
 The same core is prepared for the Arduino Brick Registry under
-[`src/qcar/llm_demo/`](src/qcar/llm_demo/README.md), with id `qcar:llm_demo`.
+[`src/sunfounder/llm_demo/`](src/sunfounder/llm_demo/README.md), with id `sunfounder:llm_demo`.
 `docs/API.md` documents its API, and `.github/workflows/release.yml` is the official
 Brick Registry release workflow. When installed from the Registry, the Brick is
-imported as `qcar.llm_demo`; the local example imports its copy as `llm_demo`.
-After changing shared Brick code in `src/qcar/llm_demo/`, run
+imported as `sunfounder.llm_demo`; the local example imports its copy as `llm_demo`.
+After changing shared Brick code in `src/sunfounder/llm_demo/`, run
 `python tools/sync_llm_demo_brick.py` to update the example copy. The two
 `brick_config.yaml` files and READMEs are intentionally kept different.
 
@@ -235,5 +235,5 @@ python -m unittest discover -s examples/cloud_llm_demo/tests
   do not install both in the same Python environment unless intentional. Distribution names
   are prefixed with `qcar-` to reduce PyPI collisions.
 - For the Brick Registry, the GitHub repository must be public, the release tag must equal
-  the `version` in `src/qcar/llm_demo/brick_config.yaml`, and the release workflow must run
+  the `version` in `src/sunfounder/llm_demo/brick_config.yaml`, and the release workflow must run
   successfully before submitting the Brick.

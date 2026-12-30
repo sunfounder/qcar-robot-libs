@@ -17,7 +17,7 @@ keywords = ["qcar", "arduino", "unoq", "camera", "vision"]
 opencv = ["opencv-python>=4.8"]
 
 [project.urls]
-Repository = "https://github.com/4nana1/qcar-robot-libs"
+Repository = "https://github.com/sunfounder/qcar-robot-libs"
 
 [tool.setuptools.packages.find]
 include = ["vilib*"]

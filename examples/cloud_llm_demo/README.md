@@ -67,9 +67,9 @@ The host `python/main.py` imports the Brick modules from `llm_demo.*`; the App's
 `app.yaml` must include `llm_demo: {}`.
 
 A Registry-ready copy of the same Brick lives at
-[`../../src/qcar/llm_demo/`](../../src/qcar/llm_demo/README.md). When it is installed
-from the Arduino Brick Registry, use id `qcar:llm_demo` and imports
-`from qcar.llm_demo ...` instead of the local copy.
+[`../../src/sunfounder/llm_demo/`](../../src/sunfounder/llm_demo/README.md). When it is installed
+from the Arduino Brick Registry, use id `sunfounder:llm_demo` and imports
+`from sunfounder.llm_demo ...` instead of the local copy.
 
 ## Tests
 

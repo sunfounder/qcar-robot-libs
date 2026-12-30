@@ -2,7 +2,7 @@
 
 ## Overview
 
-`qcar:llm_demo` packages the reusable core of the Qcar Cloud LLM Demo for Arduino
+`sunfounder:llm_demo` packages the reusable core of the Qcar Cloud LLM Demo for Arduino
 App Lab:
 
 - CloudLLM chat service and provider/key selection
@@ -32,7 +32,7 @@ complete reference host is in the repository at
 - App Lab with the following Bricks in the host App:
   - `arduino:web_ui`
   - `arduino:cloud_llm`
-  - `qcar:llm_demo`
+  - `sunfounder:llm_demo`
 - A microphone and speaker for voice features.
 - Network access to the configured CloudLLM provider, OpenAI speech-to-text and
   Microsoft Edge TTS.
@@ -44,7 +44,7 @@ App that uses a copy of this Brick can follow the full reference in
 
 ## Install and use
 
-1. Install `qcar:llm_demo` from the Arduino Community Bricks catalog in App Lab.
+1. Install `sunfounder:llm_demo` from the Arduino Community Bricks catalog in App Lab.
 2. Add it to the host App's `app.yaml`:
 
 ```yaml
@@ -53,20 +53,20 @@ bricks:
   - arduino:cloud_llm:
       variables:
         API_KEY: YOUR_KEY_HERE
-  - qcar:llm_demo: {}
+  - sunfounder:llm_demo: {}
 ```
 
 3. Import the Brick in the host App:
 
 ```python
-from qcar.llm_demo import ChatService, VoiceSession, MicTestSession
-from qcar.llm_demo import QCar, UnoQCar
+from sunfounder.llm_demo import ChatService, VoiceSession, MicTestSession
+from sunfounder.llm_demo import QCar, UnoQCar
 ```
 
 4. Copy or adapt the host wiring and Web UI from
    `examples/cloud_llm_demo/python/main.py` and `examples/cloud_llm_demo/assets/`.
    The repository example uses a local copy of the same Brick and therefore imports
-   it as `llm_demo`; when installed from the Registry, use `qcar.llm_demo`.
+   it as `llm_demo`; when installed from the Registry, use `sunfounder.llm_demo`.
 
 ## Configuration
 

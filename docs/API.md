@@ -1,12 +1,12 @@
 # Qcar Cloud LLM Demo Brick API
 
-The Brick exports its Python API from `qcar.llm_demo` when installed from the
+The Brick exports its Python API from `sunfounder.llm_demo` when installed from the
 Arduino Brick Registry. The local copy in the example imports the same code as
 `llm_demo`.
 
 ```python
-from qcar.llm_demo import ChatService, VoiceSession, MicTestSession
-from qcar.llm_demo import QCar, UnoQCar, Speaker
+from sunfounder.llm_demo import ChatService, VoiceSession, MicTestSession
+from sunfounder.llm_demo import QCar, UnoQCar, Speaker
 ```
 
 ## Chat
@@ -85,4 +85,4 @@ Initialize Brick objects before `App.run()` and pass the host App's callbacks to
 
 The complete reference host is `examples/cloud_llm_demo/python/main.py`. The
 example uses the local Brick path `llm_demo`; when installed from the Registry,
-change imports to `qcar.llm_demo` and register `qcar:llm_demo` in `app.yaml`.
+change imports to `sunfounder.llm_demo` and register `sunfounder:llm_demo` in `app.yaml`.

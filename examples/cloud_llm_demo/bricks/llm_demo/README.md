@@ -20,8 +20,8 @@ The Brick intentionally does **not** contain:
 Those belong to the host App. The Brick's Python code runs in the host App
 container and is imported from `python/main.py`.
 
-A Registry-ready copy of this Brick, with id `qcar:llm_demo`, is maintained under
-`src/qcar/llm_demo/` in this repository.
+A Registry-ready copy of this Brick, with id `sunfounder:llm_demo`, is maintained under
+`src/sunfounder/llm_demo/` in this repository.
 
 ## Add to an App
 
