@@ -35,9 +35,9 @@ bricks:
       version: "1.2.0"
       variables:
         API_PROVIDER: "auto"
-        API_MODEL: ""
-        API_BASE_URL: ""
-        VOICE_API_KEY: ""
+        API_MODEL: "default"       # keep this value for provider default
+        API_BASE_URL: "default"    # keep this value for no custom endpoint
+        VOICE_API_KEY: "optional"  # or an OpenAI key for STT with a non-OpenAI chat provider
 ```
 
 `python/main.py`:

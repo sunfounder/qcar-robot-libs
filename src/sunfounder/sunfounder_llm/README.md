@@ -58,9 +58,9 @@ bricks:
       version: "1.2.0"
       variables:
         API_PROVIDER: "auto"
-        API_MODEL: ""
-        API_BASE_URL: ""
-        VOICE_API_KEY: ""
+        API_MODEL: "default"
+        API_BASE_URL: "default"
+        VOICE_API_KEY: "optional"
 ```
 
 `python/main.py`:
@@ -102,9 +102,12 @@ host instead of using `app.run()`.
 ## Configuration
 
 - The chat API key comes from `arduino:cloud_llm` (`API_KEY`).
-- `API_PROVIDER` defaults to `auto`; `API_MODEL` and `API_BASE_URL` are optional.
-- `VOICE_API_KEY` is optional and is used for OpenAI speech-to-text when the
-  chat provider is not OpenAI. It is a secret Brick variable.
+- `API_PROVIDER` defaults to `auto`; `API_MODEL` and `API_BASE_URL` use the
+  neutral default `default` (leave it unchanged to use provider defaults).
+- `VOICE_API_KEY` defaults to the neutral value `optional`; set it to an
+  OpenAI key for speech-to-text when the chat provider is not OpenAI.
+- Empty `default_value` fields are treated as required by App Lab; that is why
+  the neutral defaults above exist.
 - `API_KEY` is never sent to the browser.
 - Microphone audio is sent to OpenAI for transcription; chat text is sent to
   the configured CloudLLM provider; replies are sent to Edge TTS.

@@ -45,6 +45,7 @@ def pick_provider(api_key: str, override: str = "") -> tuple[str, str]:
 PLACEHOLDER_API_KEYS = {
     "EDIT_API_KEY_IN_CLOUD_LLM_BRICK",
     "EDIT_API_KEY_IN_MAIN_PY",  # old host examples
+    "optional",  # neutral default for VOICE_API_KEY
 }
 
 

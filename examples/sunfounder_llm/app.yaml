@@ -12,6 +12,6 @@ bricks:
       version: "1.2.0"
       variables:
         API_PROVIDER: "auto"
-        API_MODEL: ""
-        API_BASE_URL: ""
-        VOICE_API_KEY: ""
+        API_MODEL: "default"
+        API_BASE_URL: "default"
+        VOICE_API_KEY: "optional"

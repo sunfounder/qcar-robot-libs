@@ -21,12 +21,12 @@ variables:
     description: Chat provider (auto, openai, anthropic, google or custom).
     default_value: "auto"
   - name: API_MODEL
-    description: Optional model override for the selected chat provider.
-    default_value: ""
+    description: Optional model override; leave "default" to use the provider default.
+    default_value: "default"
   - name: API_BASE_URL
-    description: Optional OpenAI-compatible endpoint URL; selects custom when non-empty.
-    default_value: ""
+    description: Optional OpenAI-compatible endpoint; leave "default" for the provider default.
+    default_value: "default"
   - name: VOICE_API_KEY
-    description: Optional OpenAI API key used for speech-to-text when the chat provider is not OpenAI.
-    default_value: ""
+    description: Optional OpenAI speech-to-text key; leave "optional" when no separate key is needed.
+    default_value: "optional"
     secret: true

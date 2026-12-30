@@ -41,7 +41,11 @@ VOICE_API_KEY = ""
 # Optional environment overrides, exposed as Brick variables.
 API_PROVIDER = os.environ.get("API_PROVIDER", API_PROVIDER).strip() or "auto"
 API_MODEL = os.environ.get("API_MODEL", API_MODEL).strip()
+if API_MODEL.lower() in {"default", "auto"}:
+    API_MODEL = ""
 API_BASE_URL = os.environ.get("API_BASE_URL", API_BASE_URL).strip()
+if API_BASE_URL.lower() in {"default", "auto", "none"}:
+    API_BASE_URL = ""
 # ============================================================================
 
 from arduino.app_bricks.cloud_llm import CloudLLM, CloudModel
