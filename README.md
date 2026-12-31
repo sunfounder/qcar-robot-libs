@@ -69,6 +69,17 @@ void loop() {
 `QCarBridge::update()` must run continuously for motor control, watchdog and
 telemetry.
 
+## Examples
+
+Small App Lab sketch examples are under [`examples/`](examples/README.md):
+
+- [`move_car.ino`](examples/move_car/move_car.ino) — forward, backward, turn left, turn right
+- [`gimbal.ino`](examples/gimbal/gimbal.ino) — pan, tilt, combined position and center
+- [`line_follow.ino`](examples/line_follow/line_follow.ino) — white/black calibration and line following
+
+See [`examples/README.md`](examples/README.md) for the idle Python host and
+calibration notes.
+
 ## Direct-IO Robot Shield note
 
 `robot_shield` is the direct-IO driver for the Qcar's Robot Shield V1.0
