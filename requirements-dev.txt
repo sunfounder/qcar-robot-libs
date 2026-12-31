@@ -1,4 +1,0 @@
-# Install the three local packages in editable mode, in dependency order.
--e ./libs/qcar_hardware
--e ./libs/qcar_vision
--e ./libs/qcar_body
