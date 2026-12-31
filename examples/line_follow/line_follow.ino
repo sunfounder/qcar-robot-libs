@@ -14,17 +14,11 @@ void setup() {
   Serial.begin(115200);
   QCarBridge::begin();
 
-  Serial.print("line detection level before calibration: ");
-  Serial.println(bridgeLineDetectLevel());
-
   // Replace with measured white and black readings.
   bridgeCalibrateLineSensor(900, 80);
-  Serial.print("line detection level after calibration: ");
-  Serial.println(bridgeLineDetectLevel());
 
   bridgeSetDriveMode(QCar::ModeManual);
   bridgeStartLineFollow(25);
-  Serial.println("line_follow: started at 25%");
 }
 
 void loop() {
@@ -32,7 +26,7 @@ void loop() {
 
   if (!g_reported_lost && bridgeIsLineLost()) {
     g_reported_lost = true;
-    Serial.println("line_follow: line lost, soft-stopped");
+    Serial.println("line_lost");
   }
 
   delay(10);
