@@ -1,8 +1,9 @@
 # Qcar Robot Libraries
 
-Reusable Qcar-specific Python libraries for the new Qcar robot. The three layers use
-Qcar's own package names and do not reuse the package names of SunFounder's other robot
-projects.
+Reusable Qcar-specific libraries for the new Qcar robot. The repository contains the
+Python packages and App Lab Brick, the existing monolithic firmware, and the modular Arduino
+libraries for Qcar sketches. The Python layers use Qcar's own package names and do not reuse
+the package names of SunFounder's other robot projects.
 
 The repository contains three importable packages under `libs/`, the Registry-ready
 `sunfounder:sunfounder_llm` Brick under `src/`, and complete App Lab application projects under
@@ -30,6 +31,25 @@ qcar_vision      camera / future vision
 
 sunfounder_llm   full Brick + host     (voice, LLM, STT/TTS, Brick-owned web UI)
 ```
+
+## Arduino libraries
+
+The modular Qcar Arduino stack lives under [`arduino/`](arduino/README.md) and is
+used by Arduino App Lab sketches:
+
+| Directory | Library | Version | Responsibility |
+| --- | --- | --- | --- |
+| `arduino/robot_shield/` | `robot_shield` | 0.3.0 | Direct-IO motor, servo, grayscale, battery and ultrasonic drivers |
+| `arduino/Qcar/` | `Qcar` | 0.10.0 | High-level motion, mode/stop state machine, line following, gimbal, battery and sonar |
+| `arduino/Qcar_bridge/` | `Qcar_bridge` | 0.1.0 | App Lab Bridge commands, sketch-level `bridgeXxx` helpers and telemetry |
+
+Dependencies are `Arduino_HardwareServo` (for `robot_shield`), `robot_shield`
+(for `Qcar`) and `Qcar` + `Arduino_RouterBridge` (for `Qcar_bridge`).
+
+`robot_shield` is the direct-IO driver for the Qcar's Robot Shield V1.0. It is
+**not** the upstream I2C co-processor `RobotShield` 1.0.6 library; both provide
+a `RobotShield.h` header, so do not install them side by side. See
+[`arduino/README.md`](arduino/README.md) for the App Lab profile and usage.
 
 ## Repository layout
 
@@ -70,6 +90,11 @@ qcar-robot-libs/
 │   │   │   ├── motion.py
 │   │   │   └── safety.py
 │   │   └── tests/
+├── arduino/
+│   ├── robot_shield/            # Direct-IO Robot Shield drivers (Arduino library)
+│   ├── Qcar/                    # High-level Qcar API (Arduino library)
+│   ├── Qcar_bridge/             # App Lab Bridge adapter (Arduino library)
+│   └── README.md
 ├── src/
 │   └── sunfounder/
 │       └── sunfounder_llm/      # Brick Registry source (id sunfounder:sunfounder_llm)
@@ -104,6 +129,8 @@ qcar-robot-libs/
 
 - Arduino UNO Q with the Qcar firmware flashed separately, providing the `Bridge` commands used by `qcar_hardware`.
 - Arduino App Lab's Python runtime for `arduino.app_utils` / `arduino.app_peripherals`.
+- For Arduino-side development, the modular libraries under `arduino/` and
+  `Arduino_HardwareServo` (plus `Arduino_RouterBridge` for the Bridge adapter).
 - A CSI camera for `qcar_vision.Vision`; OpenCV for JPEG encoding.
 - Python 3.10+ for development and tests.
 
